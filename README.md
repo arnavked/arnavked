@@ -1,10 +1,11 @@
-
 <p align="center">
-  <img src="assets/start.svg" width="100%" alt="Press Start menu">
+  <a href="#skills">
+    <img src="assets/start.svg" width="100%" alt="Press Start">
+  </a>
 </p>
 
 <p align="center">
-  <img src="assets/pixel1.gif" width="600" alt="Pixel art title screen">
-  <br>
-  <sub>Pixel art by Bandygrass, © ONE (fan work), shown with credit</sub>
+  <a href="#skills">▶ START GAME</a> ·
+  <a href="#projects">PROJECTS</a> ·
+  <a href="#contact">CONTACT</a>
 </p>
