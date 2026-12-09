@@ -1,0 +1,109 @@
+{
+  "name": "Arnav Kedare",
+  "login": "arnavked",
+  "codename": "builder",
+  "tagline": "portfolio edition",
+  "headline": "applied AI/ML, imaging, audio and software tools.",
+  "location": "India",
+  "about": "My projects span applied AI/ML, healthcare imaging, audio, data analytics, and software tools.",
+  "boot_modules": [
+    [
+      "python",
+      "OK"
+    ],
+    [
+      "computer_vision",
+      "OK"
+    ],
+    [
+      "signal_processing",
+      "OK"
+    ],
+    [
+      "embedded_systems",
+      "LEARNING"
+    ]
+  ],
+  "linkedin": {
+    "label": "Arnav Kedare",
+    "url": "https://www.linkedin.com/in/arnav-kedare-a50393373/"
+  },
+  "email": "arnavked1703@gmail.com",
+  "projects": [
+    {
+      "repo": "Rehearsal",
+      "desc": "Practice interviews and difficult conversations with AI personas, get feedback, and tailor questions to your resume.",
+      "stack": "TypeScript"
+    },
+    {
+      "repo": "Timbre",
+      "desc": "Browser-based headphone EQ with measurement-based correction curves, live preview, and exportable profiles.",
+      "stack": "TypeScript"
+    },
+    {
+      "repo": "VRP-ScribFormer-Research",
+      "desc": "Research extensions for scribble-supervised cardiac MRI segmentation.",
+      "stack": "Jupyter Notebook, Python"
+    },
+    {
+      "repo": "Context_Flow",
+      "desc": "AI-powered team workspace for meeting recaps, action items, and searchable shared knowledge.",
+      "stack": "TypeScript"
+    },
+    {
+      "repo": "Omni-Lora-",
+      "title": "Omni-Lora",
+      "desc": "Switch between AI personas in real time using LoRA adapters on one quantized LLM.",
+      "stack": "Jupyter Notebook, Python"
+    },
+    {
+      "repo": "HairSense",
+      "desc": "Hairstyle recommendations based on facial shape.",
+      "stack": "Python"
+    },
+    {
+      "repo": "Hair_Match",
+      "desc": "Earlier version of the hairstyle recommendation project.",
+      "stack": "JavaScript"
+    },
+    {
+      "repo": "GSTDR_Simulator",
+      "desc": "Simulator project with model training, evaluation, and waveform analysis tools.",
+      "stack": "Python"
+    },
+    {
+      "repo": "Loan-Portfolio-Customer-Risk-Analytics-Python-SQL-Power-BI",
+      "title": "Loan-Risk-Analytics",
+      "desc": "Loan portfolio and customer risk analytics.",
+      "stack": "Python, SQL, Power BI"
+    },
+    {
+      "repo": "SpectraCore",
+      "desc": "Hardware control, signal acquisition, and monitoring tools.",
+      "stack": "Python"
+    },
+    {
+      "repo": "steering_demo",
+      "desc": "Driving and steering pipeline demo with metrics and debugging tools.",
+      "stack": "Python"
+    },
+    {
+      "repo": "Epileptic-Seizure-Detection-Project-",
+      "title": "Seizure-Detection",
+      "desc": "EEG seizure-detection prototype with a CNN-LSTM model and web and desktop interfaces.",
+      "stack": "Python, TensorFlow/Keras, Flask, Streamlit"
+    },
+    {
+      "repo": "3GPP-Security-Enhancement-in-5G-Core-Network",
+      "title": "5G-Core-Security",
+      "desc": "Case study on security enhancements for the 5G core network.",
+      "stack": "Python"
+    },
+    {
+      "repo": "Overlap-Add-vs-Direct-Convolve",
+      "title": "Overlap-Add-vs-Convolve",
+      "desc": "Benchmark comparing direct convolution and overlap-add for speed and scalability.",
+      "stack": "Jupyter Notebook, Python"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="40" viewBox="0 0 143 40" role="img" aria-label="▶ Start Game"><style>
+ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:#c9d1d9}
+ .dim{fill:#6e7681}.bold{font-weight:700;fill:#f0f6fc}.ok{fill:#3fb950}.warn{fill:#d29922}.fail{fill:#f85149}
+ .blue{fill:#58a6ff}.purple{fill:#bc8cff}.orange{fill:#f78166}.prompt{fill:#3fb950;font-weight:700}
+ .big{font-size:32px;font-weight:700;fill:#f0f6fc}
+ .cursor{fill:#3fb950;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+ .l{animation:show .01s backwards}@keyframes show{from{opacity:0}to{opacity:1}}
+ .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s ease-out backwards}
+ @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style><rect x="1" y="1" width="141" height="38" rx="8" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/><text x="71" y="25" text-anchor="middle" class="bold" style="fill:#3fb950">▶ Start Game</text></svg>

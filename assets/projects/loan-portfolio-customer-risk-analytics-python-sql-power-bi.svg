@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="164" viewBox="0 0 380 164" role="img" aria-label="Loan-Portfolio-Customer-Risk-Analytics-Python-SQL-Power-BI">
+<style>
+ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:#c9d1d9}
+ .dim{fill:#6e7681}.bold{font-weight:700;fill:#f0f6fc}.ok{fill:#3fb950}.warn{fill:#d29922}.fail{fill:#f85149}
+ .blue{fill:#58a6ff}.purple{fill:#bc8cff}.orange{fill:#f78166}.prompt{fill:#3fb950;font-weight:700}
+ .big{font-size:32px;font-weight:700;fill:#f0f6fc}
+ .cursor{fill:#3fb950;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+ .l{animation:show .01s backwards}@keyframes show{from{opacity:0}to{opacity:1}}
+ .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s ease-out backwards}
+ @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<rect width="380" height="164" rx="10" fill="#0d1117"/>
+<rect width="380" height="30" rx="10" fill="#161b22"/><rect y="18" width="380" height="12" fill="#161b22"/>
+<circle cx="22" cy="15" r="6" fill="#ff5f56"/><circle cx="42" cy="15" r="6" fill="#ffbd2e"/><circle cx="62" cy="15" r="6" fill="#27c93f"/>
+<text x="76" y="20" text-anchor="start" class="dim" style="font-size:12px">~/projects/Loan-Portfolio-Customer-Risk-Anal…</text>
+<text x="20" y="56" class="l bold" style="font-size:15px" xml:space="preserve" >Loan-Risk-Analytics</text>
+<text x="360" y="56" class="l dim" style="" xml:space="preserve" text-anchor="end">↗</text>
+<text x="20" y="80" class="l " style="font-size:12px" xml:space="preserve" >Loan portfolio and customer risk analytics.</text>
+<rect x="20" y="128" width="58" height="20" rx="10" fill="#161b22" stroke="#30363d"/><text x="29" y="142" style="font-size:11px">Python</text>
+<rect x="84.2" y="128" width="38" height="20" rx="10" fill="#161b22" stroke="#30363d"/><text x="93.2" y="142" style="font-size:11px">SQL</text>
+<rect x="128.3" y="128" width="72" height="20" rx="10" fill="#161b22" stroke="#30363d"/><text x="137.3" y="142" style="font-size:11px">Power BI</text>
+</svg>

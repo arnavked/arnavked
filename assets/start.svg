@@ -1,34 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="Press start menu">
-  <style>
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-    .title { font-size: 54px; font-weight: 900; fill: #ff4d4d; letter-spacing: 6px; }
-    .shadow { font-size: 54px; font-weight: 900; fill: #7a1f1f; letter-spacing: 6px; }
-    .menu { font-size: 20px; fill: #f0f6fc; }
-    .dim { fill: #8b949e; }
-    .sel { fill: #3fb950; animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .star { animation: tw 2s steps(1) infinite; }
-    @keyframes tw { 50% { opacity: .2; } }
-  </style>
-  <rect width="760" height="300" rx="12" fill="#0b1630"/>
-  <g fill="#fff">
-    <rect class="star" x="60" y="30" width="3" height="3"/><rect class="star" x="190" y="60" width="3" height="3" style="animation-delay:.5s"/>
-    <rect class="star" x="420" y="24" width="3" height="3" style="animation-delay:1s"/><rect class="star" x="610" y="50" width="3" height="3" style="animation-delay:.3s"/>
-    <rect class="star" x="700" y="120" width="3" height="3" style="animation-delay:1.4s"/><rect class="star" x="90" y="130" width="3" height="3" style="animation-delay:.8s"/>
-  </g>
-  <text x="384" y="94" text-anchor="middle" class="shadow">Arnav Kedare</text>
-  <text x="380" y="90" text-anchor="middle" class="title">Arnav Kedare</text>
-  <text x="380" y="118" text-anchor="middle" class="menu dim" style="font-size:14px">- portfolio edition -</text>
-  <text x="300" y="170" class="sel menu">▶</text>
-  <text x="332" y="170" class="menu">Start Game</text>
-  <text x="332" y="202" class="menu dim">Projects</text>
-  <text x="332" y="234" class="menu dim">Contact</text>
-  <!-- pixel grass -->
-  <rect y="262" width="760" height="38" fill="#2d6a2d"/>
-  <g fill="#3f8f3f">
-    <rect x="0" y="256" width="40" height="8"/><rect x="60" y="252" width="30" height="12"/><rect x="130" y="258" width="50" height="6"/>
-    <rect x="230" y="254" width="36" height="10"/><rect x="330" y="258" width="44" height="6"/><rect x="430" y="252" width="30" height="12"/>
-    <rect x="520" y="256" width="52" height="8"/><rect x="620" y="254" width="34" height="10"/><rect x="700" y="258" width="60" height="6"/>
-  </g>
-  <text x="16" y="286" class="dim" style="font-size:12px">© 2026 Arnav Kedare</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-label="Press start menu">
+<style>
+ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:#c9d1d9}
+ .dim{fill:#6e7681}.bold{font-weight:700;fill:#f0f6fc}.ok{fill:#3fb950}.warn{fill:#d29922}.fail{fill:#f85149}
+ .blue{fill:#58a6ff}.purple{fill:#bc8cff}.orange{fill:#f78166}.prompt{fill:#3fb950;font-weight:700}
+ .big{font-size:32px;font-weight:700;fill:#f0f6fc}
+ .cursor{fill:#3fb950;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+ .l{animation:show .01s backwards}@keyframes show{from{opacity:0}to{opacity:1}}
+ .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s ease-out backwards}
+ @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tt{font-size:54px;font-weight:900;letter-spacing:6px}.star{fill:#fff;animation:tw 2s steps(1) infinite}@keyframes tw{50%{opacity:.2}}.sel{animation:blink 1s steps(1) infinite}</style>
+<rect width="760" height="320" rx="12" fill="#0d1117"/>
+<rect width="760" height="38" rx="12" fill="#161b22"/><rect y="26" width="760" height="12" fill="#161b22"/>
+<circle cx="22" cy="19" r="6" fill="#ff5f56"/><circle cx="42" cy="19" r="6" fill="#ffbd2e"/><circle cx="62" cy="19" r="6" fill="#27c93f"/>
+<text x="380" y="24" text-anchor="middle" class="dim" style="font-size:12px">arnavked@host: ~ — start.exe</text>
+<rect class="star" x="60" y="52" width="3" height="3" style="animation-delay:0s"/><rect class="star" x="190" y="82" width="3" height="3" style="animation-delay:0.5s"/><rect class="star" x="420" y="46" width="3" height="3" style="animation-delay:1s"/><rect class="star" x="610" y="72" width="3" height="3" style="animation-delay:0.3s"/><rect class="star" x="700" y="140" width="3" height="3" style="animation-delay:1.4s"/><rect class="star" x="90" y="150" width="3" height="3" style="animation-delay:0.8s"/>
+<text x="384" y="112" text-anchor="middle" class="tt" style="fill:#7a1f1f">Arnav Kedare</text>
+<text x="380" y="108" text-anchor="middle" class="tt" style="fill:#ff4d4d">Arnav Kedare</text>
+<text x="380" y="138" text-anchor="middle" class="dim" style="font-size:14px">- portfolio edition -</text>
+<text x="300" y="190" class="ok sel" style="font-size:20px">▶</text>
+<text x="332" y="190" class="bold" style="font-size:20px">Start Game</text>
+<text x="332" y="222" class="dim" style="font-size:20px">Projects</text>
+<text x="332" y="254" class="dim" style="font-size:20px">Contact</text>
+<rect y="282" width="760" height="38" fill="#2d6a2d"/>
+<g fill="#3f8f3f"><rect x="0" y="276" width="40" height="8"/><rect x="60" y="272" width="30" height="12"/><rect x="130" y="278" width="50" height="6"/><rect x="230" y="274" width="36" height="10"/><rect x="330" y="278" width="44" height="6"/><rect x="430" y="272" width="30" height="12"/><rect x="520" y="276" width="52" height="8"/><rect x="620" y="274" width="34" height="10"/><rect x="700" y="278" width="60" height="6"/></g>
+<text x="16" y="306" class="dim" style="font-size:12px">© 2026 Arnav Kedare</text>
 </svg>
