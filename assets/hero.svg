@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-label="Arnav Kedare — Applied AI/ML · Medical Imaging · Audio &amp; Signals"><style>
+ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:#c9d1d9}
+ .dim{fill:#6e7681}.bold{font-weight:700;fill:#f0f6fc}.ok{fill:#3fb950}.warn{fill:#d29922}.fail{fill:#f85149}
+ .blue{fill:#58a6ff}.purple{fill:#bc8cff}.orange{fill:#f78166}.prompt{fill:#3fb950;font-weight:700}
+ .big{font-size:32px;font-weight:700;fill:#f0f6fc}
+ .cursor{fill:#3fb950;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+ .l{animation:show .01s backwards}@keyframes show{from{opacity:0}to{opacity:1}}
+ .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s ease-out backwards}
+ @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tt{font-weight:900;letter-spacing:1px;fill:url(#g)}.pulse{animation:blink 1.6s steps(1) infinite}.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s ease-out backwards}</style><rect x=".5" y=".5" width="759" height="329" rx="12" fill="#0d1117" stroke="#30363d"/><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset=".55" stop-color="#bc8cff"/><stop offset="1" stop-color="#f78166"/></linearGradient><radialGradient id="glow" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#bc8cff" stop-opacity=".18"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></radialGradient></defs><rect width="760" height="330" rx="12" fill="url(#glow)"/><rect x="40" y="26" width="8" height="8" rx="4" class="ok pulse" fill="#3fb950"/><text x="56" y="35" class="dim" style="font-size:12px;letter-spacing:2px">PORTFOLIO · INDIA</text><rect x="40" y="102" width="0" height="0"/><text x="40" y="92" class="tt" style="font-size:52px">Arnav Kedare</text>
+<text x="40" y="124" class="l bold" style="animation-delay:0.30s;font-size:16px" xml:space="preserve" >Applied AI/ML · Medical Imaging · Audio &amp; Signals</text>
+<text x="40" y="150" class="l dim" style="animation-delay:0.50s;font-size:13px" xml:space="preserve" >I build models and tools that turn raw data into things people can use.</text>
+<g class="l" style="animation-delay:0.70s"><rect x="40" y="178" width="217" height="84" rx="10" fill="#161b22" stroke="#30363d"/><rect x="40" y="178" width="4" height="84" rx="2" fill="#bc8cff"/><text x="58" y="202" class="bold" style="font-size:14px">AI &amp; LLMs</text>
+<text x="58" y="222" style="font-size:12px;fill:#8b949e">LoRA persona switching, AI</text>
+<text x="58" y="238" style="font-size:12px;fill:#8b949e">interview coach, meeting-</text>
+<text x="58" y="254" style="font-size:12px;fill:#8b949e">notes workspace</text>
+</g>
+<g class="l" style="animation-delay:0.90s"><rect x="271" y="178" width="217" height="84" rx="10" fill="#161b22" stroke="#30363d"/><rect x="271" y="178" width="4" height="84" rx="2" fill="#f78166"/><text x="289" y="202" class="bold" style="font-size:14px">Imaging &amp; Health</text>
+<text x="289" y="222" style="font-size:12px;fill:#8b949e">Cardiac MRI segmentation,</text>
+<text x="289" y="238" style="font-size:12px;fill:#8b949e">EEG seizure detection (CNN-</text>
+<text x="289" y="254" style="font-size:12px;fill:#8b949e">LSTM)</text>
+</g>
+<g class="l" style="animation-delay:1.10s"><rect x="503" y="178" width="217" height="84" rx="10" fill="#161b22" stroke="#30363d"/><rect x="503" y="178" width="4" height="84" rx="2" fill="#58a6ff"/><text x="521" y="202" class="bold" style="font-size:14px">Audio &amp; Signals</text>
+<text x="521" y="222" style="font-size:12px;fill:#8b949e">Headphone EQ in the browser,</text>
+<text x="521" y="238" style="font-size:12px;fill:#8b949e">convolution benchmarks,</text>
+<text x="521" y="254" style="font-size:12px;fill:#8b949e">hardware acquisition</text>
+</g>
+<g class="l" style="animation-delay:1.40s"><rect x="40" y="286" width="66" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/><text x="51" y="302" style="font-size:12px">Python</text></g>
+<g class="l" style="animation-delay:1.46s"><rect x="114" y="286" width="96" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/><text x="125" y="302" style="font-size:12px">TypeScript</text></g>
+<g class="l" style="animation-delay:1.52s"><rect x="218" y="286" width="96" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/><text x="229" y="302" style="font-size:12px">TensorFlow</text></g>
+<g class="l" style="animation-delay:1.58s"><rect x="322" y="286" width="59" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/><text x="333" y="302" style="font-size:12px">Flask</text></g>
+<g class="l" style="animation-delay:1.64s"><rect x="389" y="286" width="44" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/><text x="400" y="302" style="font-size:12px">SQL</text></g>
+<g class="l" style="animation-delay:1.70s"><rect x="442" y="286" width="81" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/><text x="453" y="302" style="font-size:12px">Power BI</text></g><text x="720" y="304" text-anchor="end" style="font-size:12px;fill:#d29922" class="l" >▲ learning: Embedded Systems</text></svg>
