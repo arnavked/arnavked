@@ -2,28 +2,10 @@
   "name": "Arnav Kedare",
   "login": "arnavked",
   "codename": "builder",
-  "tagline": "portfolio edition",
+  "tagline": "Portfolio",
   "headline": "applied AI/ML, imaging, audio and software tools.",
   "location": "India",
-  "about": "My projects span applied AI/ML, healthcare imaging, audio, data analytics, and software tools.",
-  "boot_modules": [
-    [
-      "python",
-      "OK"
-    ],
-    [
-      "computer_vision",
-      "OK"
-    ],
-    [
-      "signal_processing",
-      "OK"
-    ],
-    [
-      "embedded_systems",
-      "LEARNING"
-    ]
-  ],
+  "about": "Student builder focused on applied AI/ML. Projects span healthcare imaging, audio, data analytics and software tools.",
   "linkedin": {
     "label": "Arnav Kedare",
     "url": "https://www.linkedin.com/in/arnav-kedare-a50393373/"
@@ -105,5 +87,38 @@
       "desc": "Benchmark comparing direct convolution and overlap-add for speed and scalability.",
       "stack": "Jupyter Notebook, Python"
     }
+  ],
+  "role": "Applied AI/ML · Medical Imaging · Audio & Signals",
+  "pitch": "I build models and tools that turn raw data into things people can use.",
+  "learning": "Embedded Systems",
+  "highlights": [
+    {
+      "title": "AI & LLMs",
+      "text": "LoRA persona switching, AI interview coach, meeting-notes workspace",
+      "color": "#bc8cff"
+    },
+    {
+      "title": "Imaging & Health",
+      "text": "Cardiac MRI segmentation, EEG seizure detection (CNN-LSTM)",
+      "color": "#f78166"
+    },
+    {
+      "title": "Audio & Signals",
+      "text": "Headphone EQ in the browser, convolution benchmarks, hardware acquisition",
+      "color": "#58a6ff"
+    }
+  ],
+  "skills": [
+    "Python",
+    "TypeScript",
+    "TensorFlow",
+    "Flask",
+    "SQL",
+    "Power BI"
+  ],
+  "featured": [
+    "Rehearsal",
+    "Omni-Lora-",
+    "VRP-ScribFormer-Research"
   ]
 }

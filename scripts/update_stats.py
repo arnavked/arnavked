@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the whole terminal-style profile (cards, buttons, README) from profile.json + live GitHub data.
+"""Build the whole profile (cards, buttons, README) from profile.json + live GitHub data.
 
   python scripts/update_stats.py                 # uses GH_TOKEN / GITHUB_TOKEN
   python scripts/update_stats.py --demo          # sample data, no network
@@ -117,94 +117,81 @@ def window(W, H, title, body, aria, extra_css="", r=12, bar=38, left_title=False
 def fd(d): return f"{d:%b} {d.day}"
 def host(cfg): return f'{cfg["login"]}@github'
 
-# ---- boot card
-def boot(cfg):
-    n, o, y, d = cfg["name"], [], 70, 0.2
-    o.append(T(24, y, f'{escape(n)} OS v1.0 (codename: {escape(cfg["codename"])}) — x86_64 human', "bold", d)); y += 34; d += .4
-    o.append(T(24, y, '<tspan class="dim">[    0.000]</tspan> Booting from <tspan class="blue">/dev/chai</tspan> ...', "", d)); y += 26; d += .4
-    o.append(T(24, y, '<tspan class="dim">[    0.042]</tspan> Detected 1x human  ·  class: student  ·  hair: <tspan class="purple">yes</tspan>', "", d)); y += 26; d += .4
-    t = 0.137
-    cls = {"OK": "ok", "LEARNING": "warn", "FAILED": "fail"}
-    for mod, st in cfg["boot_modules"] + [["sleep_8h", "FAILED"]]:
-        what = "Sleeping 8 hours per night" if mod == "sleep_8h" else f"Loading module {escape(mod)}.ko"
-        o.append(T(24, y, f'<tspan class="dim">[{t:9.3f}]</tspan> {what}', "", d))
-        o.append(T(560, y, f"[ {st} ]" if st != "FAILED" else "[FAILED]", cls.get(st, "ok"), d)); y += 26; d += .4; t += .21
-    o.append(T(24, y, f'<tspan class="dim">[{t:9.3f}]</tspan> <tspan class="dim">non-fatal. refilling mug and continuing anyway.</tspan>', "", d)); y += 42; d += .4
-    o.append(T(24, y, P(f'{cfg["login"]}@host', "whoami"), "", d)); y += 24; d += .4
-    o.append(T(24, y, f'{escape(n)} — {escape(cfg.get("headline") or trunc(cfg["about"], 70))}', "bold", d)); y += 24; d += .4
-    o.append(T(24, y, P(f'{cfg["login"]}@host', 'scroll ↓ <tspan class="cursor">█</tspan>'), "", d)); y += 30
-    return window(760, y, f'{cfg["login"]}@host: ~ — tty1', "\n".join(o), "Terminal boot sequence")
+# ---- hero banner (replaces boot + start.exe)
+def hero(cfg):
+    W, H = 760, 330
+    name = escape(cfg["name"]); size = max(30, min(52, int(640 / (len(cfg["name"]) * 0.66))))
+    o = [f'<text x="40" y="92" class="tt" style="font-size:{size}px">{name}</text>',
+         T(40, 124, escape(cfg["role"]), "bold", .3, "", "font-size:16px"),
+         T(40, 150, escape(cfg["pitch"]), "dim", .5, "", "font-size:13px")]
+    tw, x0, y0, gap = (W - 80 - 2 * 14) / 3, 40, 178, 14
+    for i, hl in enumerate(cfg["highlights"][:3]):
+        x = x0 + i * (tw + gap); d = .7 + .2 * i
+        o.append(f'<g class="l" style="animation-delay:{d:.2f}s"><rect x="{x:.0f}" y="{y0}" width="{tw:.0f}" height="84" rx="10" fill="#161b22" stroke="#30363d"/>'
+                 f'<rect x="{x:.0f}" y="{y0}" width="4" height="84" rx="2" fill="{hl.get("color", "#58a6ff")}"/>'
+                 f'<text x="{x+18:.0f}" y="{y0+24}" class="bold" style="font-size:14px">{escape(hl["title"])}</text>')
+        for j, ln in enumerate(textwrap.wrap(hl["text"], 28)[:3]):
+            o.append(f'<text x="{x+18:.0f}" y="{y0+44+j*16}" style="font-size:12px;fill:#8b949e">{escape(ln)}</text>')
+        o.append('</g>')
+    x, y = 40, 286
+    for i, chip in enumerate(cfg["skills"]):
+        w = len(chip) * 7.4 + 22
+        o.append(f'<g class="l" style="animation-delay:{1.4+.06*i:.2f}s"><rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>'
+                 f'<text x="{x+11:.0f}" y="{y+16}" style="font-size:12px">{escape(chip)}</text></g>')
+        x += w + 8
+    css = ('.tt{font-weight:900;letter-spacing:1px;fill:url(#g)}.pulse{animation:blink 1.6s steps(1) infinite}'
+           '.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s ease-out backwards}')
+    body = ('<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset=".55" stop-color="#bc8cff"/><stop offset="1" stop-color="#f78166"/></linearGradient>'
+            '<radialGradient id="glow" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#bc8cff" stop-opacity=".18"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect width="{W}" height="{H}" rx="12" fill="url(#glow)"/>'
+            '<rect x="40" y="26" width="8" height="8" rx="4" class="ok pulse" fill="#3fb950"/>'
+            f'<text x="56" y="35" class="dim" style="font-size:12px;letter-spacing:2px">{escape(cfg["tagline"]).upper()} · {escape(cfg["location"]).upper()}</text>'
+            '<rect x="40" y="102" width="0" height="0"/>' + "\n".join(o) +
+            f'<text x="{W-40}" y="{H-26}" text-anchor="end" style="font-size:12px;fill:#d29922" class="l" >▲ learning: {escape(cfg["learning"])}</text>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{name} — {escape(cfg["role"])}">'
+            f'<style>{CSS}{css}</style><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="#0d1117" stroke="#30363d"/>{body}</svg>\n')
 
-# ---- "press start" card
-def start(cfg):
-    name = escape(cfg["name"]); size = max(28, min(54, int(620 / (len(cfg["name"]) * 0.72))))
-    stars = "".join(f'<rect class="star" x="{x}" y="{y}" width="3" height="3" style="animation-delay:{dl}s"/>' for x, y, dl in
-                    [(60, 52, 0), (190, 82, .5), (420, 46, 1), (610, 72, .3), (700, 140, 1.4), (90, 150, .8)])
-    css = f'.tt{{font-size:{size}px;font-weight:900;letter-spacing:6px}}.star{{fill:#fff;animation:tw 2s steps(1) infinite}}@keyframes tw{{50%{{opacity:.2}}}}.sel{{animation:blink 1s steps(1) infinite}}'
-    body = f'''{stars}
-<text x="384" y="{112}" text-anchor="middle" class="tt" style="fill:#7a1f1f">{name}</text>
-<text x="380" y="{108}" text-anchor="middle" class="tt" style="fill:#ff4d4d">{name}</text>
-<text x="380" y="138" text-anchor="middle" class="dim" style="font-size:14px">- {escape(cfg["tagline"])} -</text>
-<text x="300" y="190" class="ok sel" style="font-size:20px">▶</text>
-<text x="332" y="190" class="bold" style="font-size:20px">Start Game</text>
-<text x="332" y="222" class="dim" style="font-size:20px">Projects</text>
-<text x="332" y="254" class="dim" style="font-size:20px">Contact</text>
-<rect y="282" width="760" height="38" fill="#2d6a2d"/>
-<g fill="#3f8f3f"><rect x="0" y="276" width="40" height="8"/><rect x="60" y="272" width="30" height="12"/><rect x="130" y="278" width="50" height="6"/><rect x="230" y="274" width="36" height="10"/><rect x="330" y="278" width="44" height="6"/><rect x="430" y="272" width="30" height="12"/><rect x="520" y="276" width="52" height="8"/><rect x="620" y="274" width="34" height="10"/><rect x="700" y="278" width="60" height="6"/></g>
-<text x="16" y="306" class="dim" style="font-size:12px">© {dt.date.today().year} {name}</text>'''
-    return window(760, 320, f'{cfg["login"]}@host: ~ — start.exe', body, "Press start menu", extra_css=css)
-
-# ---- about card
-def about(cfg, s):
-    h, o, y = cfg["login"] + "@host", [], 70
-    o.append(T(24, y, P(h, "whoami"), "", .1)); y += 26
-    o.append(T(24, y, f'<tspan class="bold">{escape(cfg["name"])}</tspan><tspan class="dim"> · @{escape(cfg["login"])} · {escape(cfg["location"])}</tspan>', "", .3)); y += 40
-    o.append(T(24, y, P(h, "cat about.txt"), "", .5)); y += 26
-    for line in textwrap.wrap(cfg["about"], 84):
-        o.append(T(24, y, escape(line), "", .7)); y += 22
-    y += 18
-    o.append(T(24, y, P(h, "cat links.txt"), "", .9)); y += 26
-    o.append(T(24, y, f'<tspan class="dim">github    </tspan>{s["repos"]} public repositories · {s["followers"]} follower{"" if s["followers"]==1 else "s"} · following {s["following"]}', "", 1.1)); y += 24
-    o.append(T(24, y, f'<tspan class="dim">linkedin  </tspan>{escape(cfg["linkedin"]["label"])}', "", 1.3)); y += 34
-    return window(760, y, f'{h}: ~ — about.txt', "\n".join(o), "About me")
-
-# ---- stats card
-def stats(cfg, s, updated):
+# ---- merged about + stats card
+def about(cfg, s, updated):
     W, h, st, o = 760, cfg["login"] + "@github", s["streak"], []
-    o.append(T(24, 70, P(h, f'./stats --user {escape(cfg["login"])}'), "", .1))
-    o.append(T(736, 70, f'{s["repos"]} public repos · {s["stars"]} ★', "dim", .1, 'text-anchor="end"', "font-size:12px"))
-    o.append('<line x1="253" y1="96" x2="253" y2="218" stroke="#30363d"/><line x1="507" y1="96" x2="507" y2="218" stroke="#30363d"/>'
-             '<circle cx="380" cy="128" r="34" fill="none" stroke="#f78166" stroke-width="4"/>')
+    o.append(T(24, 70, P(h, "whoami"), "", .1))
+    o.append(T(736, 70, f'{s["repos"]} public repos · {s["stars"]} ★ · {s["followers"]} follower{"" if s["followers"]==1 else "s"}', "dim", .1, 'text-anchor="end"', "font-size:12px"))
+    o.append(T(24, 98, f'<tspan class="bold">{escape(cfg["name"])}</tspan><tspan class="dim"> · @{escape(cfg["login"])}</tspan>', "", .3))
+    y = 122
+    for line in textwrap.wrap(cfg["about"], 90):
+        o.append(T(24, y, escape(line), "", .5)); y += 22
+    ty = y + 22                                   # tile block top
+    o.append(f'<line x1="253" y1="{ty}" x2="253" y2="{ty+96}" stroke="#30363d"/><line x1="507" y1="{ty}" x2="507" y2="{ty+96}" stroke="#30363d"/>')
     cur_sub = (f'{fd(st["cur_range"][0])} - {fd(st["cur_range"][1])}' if st["cur"] else (f'last: {fd(st["last_active"])}' if st["last_active"] else "no contributions yet"))
     lg = st["longest_range"]
-    tiles = [(st["total"], "Total Contributions", f'{s["created"]:%b} {s["created"].day}, {s["created"].year} - Present', ""),
-             (st["cur"], "Current Streak", cur_sub, "orange"), (st["longest"], "Longest Streak", f"{fd(lg[0])} - {fd(lg[1])}" if lg[0] else "-", "")]
+    tiles = [(st["total"], "Contributions", f'since {s["created"]:%b %Y}', ""), (st["cur"], "Current Streak", cur_sub, "orange"),
+             (st["longest"], "Longest Streak", f"{fd(lg[0])} - {fd(lg[1])}" if lg[0] else "-", "")]
     for i, (num, label, sub, c) in enumerate(tiles):
-        cx, d = [127, 380, 633][i], .3 + .2 * i
-        o.append(T(cx, 140, f"{num:,}", f"big {c}", d, 'text-anchor="middle"'))
-        o.append(T(cx, 190, label, f"bold {c}", d, 'text-anchor="middle"'))
-        o.append(T(cx, 210, sub, "dim", d, 'text-anchor="middle"', "font-size:12px"))
-    langs, y = s["langs"][:6], 256
-    o.append(T(24, y, P(h, f"./languages --top {max(len(langs),1)}"), "", 1.0)); y += 30
+        cx, d = [127, 380, 633][i], .7 + .2 * i
+        o.append(T(cx, ty + 40, f"{num:,}", f"big {c}", d, 'text-anchor="middle"'))
+        o.append(T(cx, ty + 68, label, f"bold {c}", d, 'text-anchor="middle"'))
+        o.append(T(cx, ty + 86, sub, "dim", d, 'text-anchor="middle"', "font-size:12px"))
+    y = ty + 134
+    o.append(T(24, y, "TOP LANGUAGES", "dim", 1.3, "", "font-size:11px;letter-spacing:2px"))
+    o.append(T(410, y, "TOOLBOX", "dim", 1.3, "", "font-size:11px;letter-spacing:2px"))
+    langs, ly = s["langs"][:5], y + 26
     top = langs[0][2] if langs else 1
     for i, (name, color, pct) in enumerate(langs):
-        d = 1.2 + .15 * i
-        o.append(T(24, y, escape(name), "bold", d))
-        o.append(f'<rect x="170" y="{y-11}" width="400" height="12" rx="3" fill="#21262d"/><rect x="170" y="{y-11}" width="{max(400*pct/top,3):.1f}" height="12" rx="3" fill="{escape(color)}" class="grow" style="animation-delay:{d:.2f}s"/>')
-        o.append(T(590, y, f"{pct:4.1f}%", "dim", d)); y += 26
-    y += 14
-    o.append(T(24, y, P(h, "./tools --from-topics"), "", 2.2)); y += 18
-    x, topics = 24, s["topics"][:18]
-    if not topics:
-        y += 14; o.append(T(24, y, "add topics to your repos (repo page → About → Topics) and they show up here", "dim", 2.4)); y += 10
-    for i, (name, _) in enumerate(topics):
+        d = 1.4 + .12 * i
+        o.append(T(24, ly, escape(trunc(name, 12)), "bold", d))
+        o.append(f'<rect x="130" y="{ly-11}" width="180" height="12" rx="3" fill="#21262d"/><rect x="130" y="{ly-11}" width="{max(180*pct/top,3):.1f}" height="12" rx="3" fill="{escape(color)}" class="grow" style="animation-delay:{d:.2f}s"/>')
+        o.append(T(320, ly, f"{pct:4.1f}%", "dim", d, "", "font-size:12px")); ly += 26
+    cx, cy = 410, y + 12
+    for i, (name, _) in enumerate(s["topics"][:12]):
         w = len(name) * 7.4 + 24
-        if x + w > W - 24: x, y = 24, y + 34
-        o.append(f'<g class="l" style="animation-delay:{2.4+.05*i:.2f}s"><rect x="{x}" y="{y}" width="{w:.0f}" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="{x+12}" y="{y+16}" style="font-size:12px">{escape(name)}</text></g>')
-        x += w + 8
-    y += 64
-    o.append(T(24, y, f"last updated {updated:%Y-%m-%d} UTC · auto-generated by GitHub Actions", "dim", 3.2, "", "font-size:11px"))
-    return window(W, y + 22, f"{h}: ~ — stats.sh", "\n".join(o), f'GitHub stats for {cfg["login"]}')
+        if cx + w > W - 24: cx, cy = 410, cy + 32
+        o.append(f'<g class="l" style="animation-delay:{1.6+.05*i:.2f}s"><rect x="{cx:.0f}" y="{cy}" width="{w:.0f}" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="{cx+12:.0f}" y="{cy+16}" style="font-size:12px">{escape(name)}</text></g>')
+        cx += w + 8
+    if not s["topics"]:
+        o.append(T(410, y + 30, "add Topics to your repos", "dim", 1.6, "", "font-size:12px"))
+    y = max(ly, cy + 40) + 8
+    o.append(T(24, y, f"updated {updated:%Y-%m-%d} UTC · auto-generated by GitHub Actions", "dim", 2.2, "", "font-size:11px"))
+    return window(W, y + 22, f"{h}: ~ — about", "\n".join(o), f'About and GitHub stats for {cfg["login"]}')
 
 # ---- projects header + cards
 def projects_header(cfg):
@@ -229,6 +216,21 @@ def project_card(p):
         x += w + 6
     return window(W, H, f'~/projects/{trunc(p["repo"], 34)}', "\n".join(o), p["repo"], r=10, bar=30, left_title=True)
 
+def featured_card(p, accent):
+    W, H = 250, 200
+    lines = textwrap.wrap(p["desc"], 29)[:4]
+    o = [f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="10" fill="#0d1117" stroke="#30363d"/><rect x="1" y="1" width="{W-2}" height="4" rx="2" fill="{accent}"/>',
+         T(18, 34, "★ FEATURED", "dim", 0, "", "font-size:10px;letter-spacing:2px"),
+         T(18, 62, escape(trunc(p.get("title", p["repo"]), 20)), "bold", 0, "", "font-size:17px")]
+    for i, ln in enumerate(lines): o.append(T(18, 88 + i * 18, escape(ln), "", 0, "", "font-size:12px;fill:#8b949e"))
+    x, y = 18, H - 36
+    for chip in [c.strip() for c in p["stack"].split(",")]:
+        w = len(chip) * 6.7 + 18
+        if x + w > W - 14: break
+        o.append(f'<rect x="{x}" y="{y}" width="{w:.0f}" height="20" rx="10" fill="#161b22" stroke="#30363d"/><text x="{x+9}" y="{y+14}" style="font-size:11px">{escape(chip)}</text>')
+        x += w + 6
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p["repo"])}"><style>{CSS}</style>' + "\n".join(o) + '</svg>\n')
+
 # ---- buttons
 def button(label, primary=False):
     w = int(len(label) * 8.6 + 40)
@@ -248,24 +250,26 @@ def contact(cfg):
 # ================================================================ README
 def readme(cfg):
     a = lambda href, img, alt, w="": f'<a href="{escape(href, quote=True)}"><img src="{img}" alt="{escape(alt, quote=True)}"{w}></a>'
-    nav = " ".join([a("#skills", "assets/nav_start.svg", "Start Game"), a("#projects", "assets/nav_projects.svg", "Projects"),
-                    a("#contact", "assets/nav_contact.svg", "Contact"), a("#about", "assets/nav_about.svg", "About")])
-    grid = "\n".join(a(p.get("link") or f'https://github.com/{cfg["login"]}/{p["repo"]}', f'assets/projects/{slug(p["repo"])}.svg', p["repo"], ' width="48%"') for p in cfg["projects"])
+    nav = " ".join([a("#about", "assets/nav_about.svg", "About"), a("#projects", "assets/nav_projects.svg", "Projects"), a("#contact", "assets/nav_contact.svg", "Contact")])
+    feat = [p for p in cfg["projects"] if p["repo"] in cfg.get("featured", [])]
+    rest = [p for p in cfg["projects"] if p not in feat]
+    link = lambda p: p.get("link") or f'https://github.com/{cfg["login"]}/{p["repo"]}'
+    featrow = "\n".join(a(link(p), f'assets/featured/{slug(p["repo"])}.svg', p["repo"], ' width="32%"') for p in feat)
+    grid = "\n".join(a(link(p), f'assets/projects/{slug(p["repo"])}.svg', p["repo"], ' width="48%"') for p in rest)
     cbtn = " ".join([a(cfg["linkedin"]["url"], "assets/btn_linkedin.svg", "LinkedIn"), a(f'https://github.com/{cfg["login"]}', "assets/btn_github.svg", "GitHub"),
                      a(f'mailto:{cfg["email"]}', "assets/btn_email.svg", "Email")])
     return f'''<!-- Generated by scripts/update_stats.py from profile.json. Edit profile.json, not this file. -->
-<p align="center"><img src="assets/boot.svg" alt="Boot sequence" width="100%"></p>
-<p align="center">{a("#skills", "assets/start.svg", "Start Game", ' width="100%"')}</p>
+<p align="center"><img src="assets/hero.svg" alt="{escape(cfg["name"])} — {escape(cfg["role"])}" width="100%"></p>
 <p align="center">{nav}</p>
 
 <a name="about"></a>
-<p align="center"><img src="assets/about.svg" alt="About" width="100%"></p>
-
-<a name="skills"></a>
-<p align="center"><img src="assets/stats.svg" alt="GitHub stats" width="100%"></p>
+<p align="center"><img src="assets/about.svg" alt="About and GitHub stats" width="100%"></p>
 
 <a name="projects"></a>
 <p align="center"><img src="assets/projects_header.svg" alt="Projects" width="100%"></p>
+<p align="center">
+{featrow}
+</p>
 <p align="center">
 {grid}
 </p>
@@ -295,12 +299,17 @@ def main():
     def w(path, text):
         full = os.path.join(a.root, path); os.makedirs(os.path.dirname(full), exist_ok=True)
         open(full, "w", encoding="utf-8").write(text)
-    w("assets/boot.svg", boot(cfg)); w("assets/start.svg", start(cfg)); w("assets/about.svg", about(cfg, s))
-    w("assets/stats.svg", stats(cfg, s, now)); w("assets/projects_header.svg", projects_header(cfg)); w("assets/contact.svg", contact(cfg))
-    for f, label, prim in [("nav_start", "▶ Start Game", True), ("nav_projects", "Projects", False), ("nav_contact", "Contact", False), ("nav_about", "About", False),
+    w("assets/hero.svg", hero(cfg)); w("assets/about.svg", about(cfg, s, now))
+    w("assets/projects_header.svg", projects_header(cfg)); w("assets/contact.svg", contact(cfg))
+    for f, label, prim in [("nav_about", "About", False), ("nav_projects", "Projects", False), ("nav_contact", "Contact", False),
                            ("btn_linkedin", "LinkedIn", False), ("btn_github", "GitHub", False), ("btn_email", "Email", False)]:
         w(f"assets/{f}.svg", button(label, prim))
-    for p in cfg["projects"]: w(f'assets/projects/{slug(p["repo"])}.svg', project_card(p))
+    accents = ["#bc8cff", "#f78166", "#58a6ff"]
+    for p in cfg["projects"]:
+        if p["repo"] in cfg.get("featured", []):
+            w(f'assets/featured/{slug(p["repo"])}.svg', featured_card(p, accents[cfg["featured"].index(p["repo"]) % 3]))
+        else:
+            w(f'assets/projects/{slug(p["repo"])}.svg', project_card(p))
     w("README.md", readme(cfg))
     print("built", len(cfg["projects"]), "project cards + sections")
 
