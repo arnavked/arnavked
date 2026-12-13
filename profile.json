@@ -60,6 +60,12 @@
       "stack": "Python, SQL, Power BI"
     },
     {
+      "repo": "customer_churn_analysis",
+      "title": "Churn-Analysis",
+      "desc": "Customer churn prediction and retention analytics with Logistic Regression, SHAP and a Plotly Dash dashboard.",
+      "stack": "Python, SQL, SHAP, Plotly Dash"
+    },
+    {
       "repo": "SpectraCore",
       "desc": "Hardware control, signal acquisition, and monitoring tools.",
       "stack": "Python"
@@ -118,7 +124,7 @@
   ],
   "featured": [
     "Rehearsal",
-    "Omni-Lora-",
+    "Timbre",
     "VRP-ScribFormer-Research"
   ]
 }

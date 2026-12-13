@@ -9,16 +9,17 @@
 <p align="center"><img src="assets/projects_header.svg" alt="Projects" width="100%"></p>
 <p align="center">
 <a href="https://github.com/arnavked/Rehearsal"><img src="assets/featured/rehearsal.svg" alt="Rehearsal" width="32%"></a>
+<a href="https://github.com/arnavked/Timbre"><img src="assets/featured/timbre.svg" alt="Timbre" width="32%"></a>
 <a href="https://github.com/arnavked/VRP-ScribFormer-Research"><img src="assets/featured/vrp-scribformer-research.svg" alt="VRP-ScribFormer-Research" width="32%"></a>
-<a href="https://github.com/arnavked/Omni-Lora-"><img src="assets/featured/omni-lora.svg" alt="Omni-Lora-" width="32%"></a>
 </p>
 <p align="center">
-<a href="https://github.com/arnavked/Timbre"><img src="assets/projects/timbre.svg" alt="Timbre" width="48%"></a>
 <a href="https://github.com/arnavked/Context_Flow"><img src="assets/projects/context-flow.svg" alt="Context_Flow" width="48%"></a>
+<a href="https://github.com/arnavked/Omni-Lora-"><img src="assets/projects/omni-lora.svg" alt="Omni-Lora-" width="48%"></a>
 <a href="https://github.com/arnavked/HairSense"><img src="assets/projects/hairsense.svg" alt="HairSense" width="48%"></a>
 <a href="https://github.com/arnavked/Hair_Match"><img src="assets/projects/hair-match.svg" alt="Hair_Match" width="48%"></a>
 <a href="https://github.com/arnavked/GSTDR_Simulator"><img src="assets/projects/gstdr-simulator.svg" alt="GSTDR_Simulator" width="48%"></a>
 <a href="https://github.com/arnavked/Loan-Portfolio-Customer-Risk-Analytics-Python-SQL-Power-BI"><img src="assets/projects/loan-portfolio-customer-risk-analytics-python-sql-power-bi.svg" alt="Loan-Portfolio-Customer-Risk-Analytics-Python-SQL-Power-BI" width="48%"></a>
+<a href="https://github.com/arnavked/customer_churn_analysis"><img src="assets/projects/customer-churn-analysis.svg" alt="customer_churn_analysis" width="48%"></a>
 <a href="https://github.com/arnavked/SpectraCore"><img src="assets/projects/spectracore.svg" alt="SpectraCore" width="48%"></a>
 <a href="https://github.com/arnavked/steering_demo"><img src="assets/projects/steering-demo.svg" alt="steering_demo" width="48%"></a>
 <a href="https://github.com/arnavked/Epileptic-Seizure-Detection-Project-"><img src="assets/projects/epileptic-seizure-detection-project.svg" alt="Epileptic-Seizure-Detection-Project-" width="48%"></a>

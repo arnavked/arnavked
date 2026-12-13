@@ -117,39 +117,98 @@ def window(W, H, title, body, aria, extra_css="", r=12, bar=38, left_title=False
 def fd(d): return f"{d:%b} {d.day}"
 def host(cfg): return f'{cfg["login"]}@github'
 
-# ---- hero banner (replaces boot + start.exe)
+# ---- pixel-art animated hero
+FONT = {
+ "A":"01110 10001 10001 11111 10001 10001 10001","B":"11110 10001 10001 11110 10001 10001 11110","C":"01110 10001 10000 10000 10000 10001 01110",
+ "D":"11110 10001 10001 10001 10001 10001 11110","E":"11111 10000 10000 11110 10000 10000 11111","F":"11111 10000 10000 11110 10000 10000 10000",
+ "G":"01110 10001 10000 10111 10001 10001 01111","H":"10001 10001 10001 11111 10001 10001 10001","I":"01110 00100 00100 00100 00100 00100 01110",
+ "J":"00111 00010 00010 00010 00010 10010 01100","K":"10001 10010 10100 11000 10100 10010 10001","L":"10000 10000 10000 10000 10000 10000 11111",
+ "M":"10001 11011 10101 10101 10001 10001 10001","N":"10001 11001 10101 10011 10001 10001 10001","O":"01110 10001 10001 10001 10001 10001 01110",
+ "P":"11110 10001 10001 11110 10000 10000 10000","Q":"01110 10001 10001 10001 10101 10010 01101","R":"11110 10001 10001 11110 10100 10010 10001",
+ "S":"01111 10000 10000 01110 00001 00001 11110","T":"11111 00100 00100 00100 00100 00100 00100","U":"10001 10001 10001 10001 10001 10001 01110",
+ "V":"10001 10001 10001 10001 10001 01010 00100","W":"10001 10001 10001 10101 10101 11011 10001","X":"10001 10001 01010 00100 01010 10001 10001",
+ "Y":"10001 10001 01010 00100 00100 00100 00100","Z":"11111 00001 00010 00100 01000 10000 11111"}
+
+def pix_text(text, x, y, sc, fill, extra=""):
+    out, cx = [], x
+    for ch in text.upper():
+        g = FONT.get(ch)
+        if g:
+            for r, row in enumerate(g.split()):
+                c = 0
+                while c < 5:
+                    if row[c] == "1":
+                        e = c
+                        while e < 5 and row[e] == "1": e += 1
+                        out.append(f'<rect x="{cx+c*sc}" y="{y+r*sc}" width="{(e-c)*sc}" height="{sc}"/>'); c = e
+                    else: c += 1
+        cx += 6 * sc
+    return f'<g fill="{fill}" {extra}>{"".join(out)}</g>', cx
+
+def sprite(rows, pal, sc):
+    out = []
+    for r, row in enumerate(rows):
+        for c, k in enumerate(row):
+            if k in pal: out.append(f'<rect x="{c*sc}" y="{r*sc}" width="{sc}" height="{sc}" fill="{pal[k]}"/>')
+    return "".join(out)
+
 def hero(cfg):
-    W, H = 760, 330
-    name = escape(cfg["name"]); size = max(30, min(52, int(640 / (len(cfg["name"]) * 0.66))))
-    o = [f'<text x="40" y="92" class="tt" style="font-size:{size}px">{name}</text>',
-         T(40, 124, escape(cfg["role"]), "bold", .3, "", "font-size:16px"),
-         T(40, 150, escape(cfg["pitch"]), "dim", .5, "", "font-size:13px")]
-    tw, x0, y0, gap = (W - 80 - 2 * 14) / 3, 40, 178, 14
+    W, H, G = 760, 372, 208          # canvas, ground line
+    name = cfg["name"]
+    css = ('.hero text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}'
+           '.tw{animation:tw 2.4s steps(1) infinite}@keyframes tw{50%{opacity:.15}}'
+           '.cl{animation:cl 48s linear infinite}@keyframes cl{from{transform:translateX(0)}to{transform:translateX(-900px)}}'
+           '.gr{animation:gr .8s linear infinite}@keyframes gr{to{transform:translateX(-40px)}}'
+           '.coin{animation:coin 5s linear infinite}@keyframes coin{0%{transform:translateX(0);opacity:1}88%{transform:translateX(-600px);opacity:1}100%{transform:translateX(-640px);opacity:0}}'
+           '.fa{animation:fa .4s steps(1) infinite}.fb{animation:fb .4s steps(1) infinite}'
+           '@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}'
+           '.bob{animation:bob .4s steps(1) infinite}@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}'
+           '.cur{animation:blink 1s steps(1) infinite}.pop{animation:show .01s backwards}')
+    o = [f'<rect width="{W}" height="{H}" fill="#0b1020"/>', f'<rect y="120" width="{W}" height="{G-120}" fill="#0f1730"/>', f'<rect y="170" width="{W}" height="{G-170}" fill="#131d3a"/>']
+    # stars
+    for i, (x, y) in enumerate([(30,20),(120,60),(250,16),(330,70),(470,24),(560,58),(640,14),(720,72),(690,110),(400,100),(180,104),(60,130)]):
+        o.append(f'<rect class="tw" x="{x}" y="{y}" width="3" height="3" fill="#cdd9ff" style="animation-delay:{(i*0.37)%2.4:.2f}s"/>')
+    # clouds (blocky, slow parallax)
+    cloud = lambda: '<rect x="0" y="8" width="64" height="12"/><rect x="8" y="0" width="32" height="8"/><rect x="40" y="4" width="16" height="4"/>'
+    for i, (x, y) in enumerate([(100, 96), (520, 130), (860, 90), (1200, 140)]):
+        o.append(f'<g class="cl" style="animation-delay:{-12*i}s" fill="#18234a"><g transform="translate({x},{y})">{cloud()}</g></g>')
+    # name
+    shadow, _ = pix_text(name, 44, 52, 6, "#3b2a8a")
+    txt, endx = pix_text(name, 40, 48, 6, "url(#pg)", 'class="pop" style="animation-delay:.2s"')
+    o.append(f'<g shape-rendering="crispEdges">{shadow}{txt}<rect class="cur" x="{endx+6}" y="48" width="18" height="42" fill="#3fb950"/></g>')
+    o.append(f'<text x="40" y="28" style="font-size:12px;letter-spacing:3px;fill:#8b9bd0">PLAYER 1 · {escape(cfg["tagline"]).upper()} · {escape(cfg["location"]).upper()}</text>')
+    o.append(f'<text x="40" y="124" style="font-size:17px;font-weight:700;fill:#f0f6fc" class="pop">{escape(cfg["role"])}</text>')
+    o.append(f'<text x="40" y="148" style="font-size:13px;fill:#9aa7cf" class="pop">{escape(cfg["pitch"])}</text>')
+    # ground
+    o.append(f'<g shape-rendering="crispEdges"><rect y="{G}" width="{W}" height="{H-G}" fill="#1a1426"/><rect y="{G}" width="{W}" height="8" fill="#3fb950"/><rect y="{G+8}" width="{W}" height="4" fill="#2a7a3a"/>')
+    o.append('<g class="gr" fill="#56d364">' + "".join(f'<rect x="{x}" y="{G-4}" width="4" height="4"/><rect x="{x+4}" y="{G-8}" width="4" height="8"/>' for x in range(0, W + 80, 40)) + '</g>')
+    # coins collected by runner
+    coin = sprite([".yyy.","yyyyy","yyYyy","yyyyy",".yyy."], {"y": "#ffd23f", "Y": "#c99a00"}, 4)
+    for i in range(4):
+        o.append(f'<g class="coin" style="animation-delay:{-1.25*i:.2f}s"><g transform="translate(800,{G-34})">{coin}</g></g>')
+    # runner
+    pal = {"h": "#bc8cff", "s": "#ffd2a6", "e": "#1b1f2a", "b": "#58a6ff", "l": "#e6edf3", "k": "#7d8590"}
+    top = ["..hhhh..", ".hhhhhh.", ".hssssh.", ".sesses.", "..ssss..", ".bbbbbb.", "sbbbbbbs", ".bbbbbb."]
+    fa = sprite(top + ["..l..l..", ".kk..kk."], pal, 5); fb = sprite(top + ["...ll...", "...kk..."], pal, 5)
+    o.append(f'<g class="bob"><g transform="translate(70,{G-50})"><g class="fa">{fa}</g><g class="fb">{fb}</g></g></g>')
+    o.append('</g>')
+    # highlight tiles (underground)
+    tw, y0, gap = (W - 80 - 2 * 14) / 3, G + 24, 14
     for i, hl in enumerate(cfg["highlights"][:3]):
-        x = x0 + i * (tw + gap); d = .7 + .2 * i
-        o.append(f'<g class="l" style="animation-delay:{d:.2f}s"><rect x="{x:.0f}" y="{y0}" width="{tw:.0f}" height="84" rx="10" fill="#161b22" stroke="#30363d"/>'
-                 f'<rect x="{x:.0f}" y="{y0}" width="4" height="84" rx="2" fill="{hl.get("color", "#58a6ff")}"/>'
-                 f'<text x="{x+18:.0f}" y="{y0+24}" class="bold" style="font-size:14px">{escape(hl["title"])}</text>')
-        for j, ln in enumerate(textwrap.wrap(hl["text"], 28)[:3]):
-            o.append(f'<text x="{x+18:.0f}" y="{y0+44+j*16}" style="font-size:12px;fill:#8b949e">{escape(ln)}</text>')
-        o.append('</g>')
-    x, y = 40, 286
+        x = 40 + i * (tw + gap); col = hl.get("color", "#58a6ff")
+        o.append(f'<g class="pop" style="animation-delay:{.6+.2*i:.2f}s" shape-rendering="crispEdges"><rect x="{x:.0f}" y="{y0}" width="{tw:.0f}" height="88" fill="#0d1117" stroke="{col}" stroke-width="2"/><rect x="{x:.0f}" y="{y0}" width="{tw:.0f}" height="4" fill="{col}"/></g>')
+        o.append(f'<text x="{x+14:.0f}" y="{y0+26}" style="font-size:13px;font-weight:700;fill:#f0f6fc" class="pop">{escape(hl["title"])}</text>')
+        for j, ln in enumerate(textwrap.wrap(hl["text"], 30)[:3]):
+            o.append(f'<text x="{x+14:.0f}" y="{y0+44+j*14}" style="font-size:11px;fill:#8b949e" class="pop">{escape(ln)}</text>')
+    x, y = 40, H - 38
     for i, chip in enumerate(cfg["skills"]):
-        w = len(chip) * 7.4 + 22
-        o.append(f'<g class="l" style="animation-delay:{1.4+.06*i:.2f}s"><rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>'
-                 f'<text x="{x+11:.0f}" y="{y+16}" style="font-size:12px">{escape(chip)}</text></g>')
+        w = len(chip) * 7.4 + 20
+        o.append(f'<g class="pop" style="animation-delay:{1.2+.06*i:.2f}s"><rect x="{x:.0f}" y="{y}" width="{w:.0f}" height="22" fill="#0d1117" stroke="#3d444d" stroke-width="2" shape-rendering="crispEdges"/><text x="{x+10:.0f}" y="{y+15}" style="font-size:12px">{escape(chip)}</text></g>')
         x += w + 8
-    css = ('.tt{font-weight:900;letter-spacing:1px;fill:url(#g)}.pulse{animation:blink 1.6s steps(1) infinite}'
-           '.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s ease-out backwards}')
-    body = ('<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset=".55" stop-color="#bc8cff"/><stop offset="1" stop-color="#f78166"/></linearGradient>'
-            '<radialGradient id="glow" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#bc8cff" stop-opacity=".18"/><stop offset="1" stop-color="#0d1117" stop-opacity="0"/></radialGradient></defs>'
-            f'<rect width="{W}" height="{H}" rx="12" fill="url(#glow)"/>'
-            '<rect x="40" y="26" width="8" height="8" rx="4" class="ok pulse" fill="#3fb950"/>'
-            f'<text x="56" y="35" class="dim" style="font-size:12px;letter-spacing:2px">{escape(cfg["tagline"]).upper()} · {escape(cfg["location"]).upper()}</text>'
-            '<rect x="40" y="102" width="0" height="0"/>' + "\n".join(o) +
-            f'<text x="{W-40}" y="{H-26}" text-anchor="end" style="font-size:12px;fill:#d29922" class="l" >▲ learning: {escape(cfg["learning"])}</text>')
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{name} — {escape(cfg["role"])}">'
-            f'<style>{CSS}{css}</style><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="#0d1117" stroke="#30363d"/>{body}</svg>\n')
+    o.append(f'<text x="{W-40}" y="{H-22}" text-anchor="end" style="font-size:12px;fill:#d29922">▲ learning: {escape(cfg["learning"])}</text>')
+    defs = '<defs><linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="40" x2="480"><stop offset="0" stop-color="#58a6ff"/><stop offset=".55" stop-color="#bc8cff"/><stop offset="1" stop-color="#f78166"/></linearGradient><clipPath id="c"><rect width="%d" height="%d" rx="12"/></clipPath></defs>' % (W, H)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(name)} — {escape(cfg["role"])}" class="hero"><style>{CSS}{css}</style>{defs}'
+            f'<g clip-path="url(#c)">{"".join(o)}</g><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="none" stroke="#30363d"/></svg>\n')
 
 # ---- merged about + stats card
 def about(cfg, s, updated):
