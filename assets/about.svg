@@ -21,7 +21,7 @@
 <text x="24" y="144" class="l " style="animation-delay:0.50s;" xml:space="preserve" >analytics and software tools.</text>
 <circle cx="127" cy="230" r="40" fill="none" stroke="#21262d" stroke-width="7"/>
 <circle cx="127" cy="230" r="40" fill="none" stroke="#58a6ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="251.3 251.3" transform="rotate(-90 127 230)" class="ring" style="animation-delay:0.70s;--c:251.3"/>
-<text x="127" y="239" class="l bold" style="animation-delay:0.70s;font-size:25px" xml:space="preserve" text-anchor="middle">225</text>
+<text x="127" y="239" class="l bold" style="animation-delay:0.70s;font-size:25px" xml:space="preserve" text-anchor="middle">228</text>
 <text x="127" y="302" class="l bold" style="animation-delay:0.70s;fill:#58a6ff" xml:space="preserve" text-anchor="middle">Contributions</text>
 <text x="127" y="320" class="l dim" style="animation-delay:0.70s;font-size:12px" xml:space="preserve" text-anchor="middle">since Jul 2025</text>
 <circle cx="380" cy="230" r="40" fill="none" stroke="#21262d" stroke-width="7"/>
