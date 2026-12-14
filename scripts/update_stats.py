@@ -94,6 +94,7 @@ CSS = """
  .cursor{fill:#3fb950;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
  .l{animation:show .01s backwards}@keyframes show{from{opacity:0}to{opacity:1}}
  .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s ease-out backwards}
+ .ring{animation:ring 1.2s ease-out backwards}@keyframes ring{from{stroke-dasharray:0 999}to{stroke-dasharray:var(--c) 999}}
  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 """
 def T(x, y, body, cls="", d=0.0, attrs="", style=""):
@@ -219,18 +220,23 @@ def about(cfg, s, updated):
     y = 122
     for line in textwrap.wrap(cfg["about"], 90):
         o.append(T(24, y, escape(line), "", .5)); y += 22
-    ty = y + 22                                   # tile block top
-    o.append(f'<line x1="253" y1="{ty}" x2="253" y2="{ty+96}" stroke="#30363d"/><line x1="507" y1="{ty}" x2="507" y2="{ty+96}" stroke="#30363d"/>')
+    ty = y + 18                                   # ring block top
     cur_sub = (f'{fd(st["cur_range"][0])} - {fd(st["cur_range"][1])}' if st["cur"] else (f'last: {fd(st["last_active"])}' if st["last_active"] else "no contributions yet"))
     lg = st["longest_range"]
-    tiles = [(st["total"], "Contributions", f'since {s["created"]:%b %Y}', ""), (st["cur"], "Current Streak", cur_sub, "orange"),
-             (st["longest"], "Longest Streak", f"{fd(lg[0])} - {fd(lg[1])}" if lg[0] else "-", "")]
-    for i, (num, label, sub, c) in enumerate(tiles):
-        cx, d = [127, 380, 633][i], .7 + .2 * i
-        o.append(T(cx, ty + 40, f"{num:,}", f"big {c}", d, 'text-anchor="middle"'))
-        o.append(T(cx, ty + 68, label, f"bold {c}", d, 'text-anchor="middle"'))
-        o.append(T(cx, ty + 86, sub, "dim", d, 'text-anchor="middle"', "font-size:12px"))
-    y = ty + 134
+    R, C = 40, 2 * 3.14159265 * 40
+    tiles = [(st["total"], "Contributions", f'since {s["created"]:%b %Y}', "#58a6ff", 1.0),
+             (st["cur"], "Current Streak", cur_sub, "#f78166", (st["cur"] / st["longest"]) if st["longest"] else 0),
+             (st["longest"], "Longest Streak", f"{fd(lg[0])} - {fd(lg[1])}" if lg[0] else "-", "#bc8cff", 1.0)]
+    for i, (num, label, sub, col, frac) in enumerate(tiles):
+        cx, cy, d = [127, 380, 633][i], ty + 46, .7 + .2 * i
+        frac = max(0.0, min(1.0, frac))
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#21262d" stroke-width="7"/>')
+        if frac > 0:
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="{C*frac:.1f} {C:.1f}" transform="rotate(-90 {cx} {cy})" class="ring" style="animation-delay:{d:.2f}s;--c:{C*frac:.1f}"/>')
+        o.append(T(cx, cy + 9, f"{num:,}", "bold", d, 'text-anchor="middle"', f"font-size:{25 if len(f'{num:,}') < 5 else 20}px"))
+        o.append(T(cx, ty + 118, label, "bold", d, 'text-anchor="middle"', f"fill:{col}"))
+        o.append(T(cx, ty + 136, sub, "dim", d, 'text-anchor="middle"', "font-size:12px"))
+    y = ty + 176
     o.append(T(24, y, "TOP LANGUAGES", "dim", 1.3, "", "font-size:11px;letter-spacing:2px"))
     o.append(T(410, y, "TOOLBOX", "dim", 1.3, "", "font-size:11px;letter-spacing:2px"))
     langs, ly = s["langs"][:5], y + 26
@@ -253,11 +259,6 @@ def about(cfg, s, updated):
     return window(W, y + 22, f"{h}: ~ — about", "\n".join(o), f'About and GitHub stats for {cfg["login"]}')
 
 # ---- projects header + cards
-def projects_header(cfg):
-    h = cfg["login"] + "@github"
-    body = T(24, 70, P(h, "ls ~/projects | wc -l"), "", .1) + T(24, 96, f'{len(cfg["projects"])} projects  ·  <tspan class="dim">click a card to open the repo</tspan>', "bold", .3)
-    return window(760, 124, f"{h}: ~ — projects.sh", body, "Projects")
-
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def trunc(s, n): return s if len(s) <= n else s[:n-1] + "…"
 
@@ -325,7 +326,6 @@ def readme(cfg):
 <p align="center"><img src="assets/about.svg" alt="About and GitHub stats" width="100%"></p>
 
 <a name="projects"></a>
-<p align="center"><img src="assets/projects_header.svg" alt="Projects" width="100%"></p>
 <p align="center">
 {featrow}
 </p>
@@ -359,7 +359,7 @@ def main():
         full = os.path.join(a.root, path); os.makedirs(os.path.dirname(full), exist_ok=True)
         open(full, "w", encoding="utf-8").write(text)
     w("assets/hero.svg", hero(cfg)); w("assets/about.svg", about(cfg, s, now))
-    w("assets/projects_header.svg", projects_header(cfg)); w("assets/contact.svg", contact(cfg))
+    w("assets/contact.svg", contact(cfg))
     for f, label, prim in [("nav_about", "About", False), ("nav_projects", "Projects", False), ("nav_contact", "Contact", False),
                            ("btn_linkedin", "LinkedIn", False), ("btn_github", "GitHub", False), ("btn_email", "Email", False)]:
         w(f"assets/{f}.svg", button(label, prim))

@@ -6,7 +6,6 @@
 <p align="center"><img src="assets/about.svg" alt="About and GitHub stats" width="100%"></p>
 
 <a name="projects"></a>
-<p align="center"><img src="assets/projects_header.svg" alt="Projects" width="100%"></p>
 <p align="center">
 <a href="https://github.com/arnavked/Rehearsal"><img src="assets/featured/rehearsal.svg" alt="Rehearsal" width="32%"></a>
 <a href="https://github.com/arnavked/Timbre"><img src="assets/featured/timbre.svg" alt="Timbre" width="32%"></a>
