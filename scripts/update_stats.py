@@ -179,50 +179,57 @@ def hero(cfg):
 
 # ---- merged about + stats card
 def about(cfg, s, updated):
-    W, h, st, o = 760, cfg["login"] + "@github", s["streak"], []
-    o.append(T(24, 70, P(h, "whoami"), "", .1))
-    o.append(T(736, 70, f'{s["repos"]} public repos · {s["stars"]} ★ · {s["followers"]} follower{"" if s["followers"]==1 else "s"}', "dim", .1, 'text-anchor="end"', "font-size:12px"))
-    o.append(T(24, 98, f'<tspan class="bold">{escape(cfg["name"])}</tspan><tspan class="dim"> · @{escape(cfg["login"])}</tspan>', "", .3))
-    y = 122
-    for line in textwrap.wrap(cfg["about"], 90):
-        o.append(T(24, y, escape(line), "", .5)); y += 22
-    ty = y + 18                                   # ring block top
+    """Same graph-paper look as the hero: paper ground, ink text, square marks."""
+    PAPER, MINOR, MAJOR, INK, MUTED, TRACK, MARK, BLUE = "#e9eef2", "#d5dde5", "#b7c4d1", "#16202e", "#5b6b7c", "#cbd5df", "#c8372d", "#3d6a8f"
+    W, st, o = 760, s["streak"], []
+    o.append(f'<text x="40" y="54" style="font-size:20px;font-weight:700">{escape(cfg["name"])} <tspan style="font-weight:400;fill:{MUTED};font-size:14px">@{escape(cfg["login"])}</tspan></text>')
+    o.append(f'<text x="720" y="54" text-anchor="end" style="font-size:13px;fill:{MUTED}">{s["repos"]} public repos · {s["stars"]} stars · {s["followers"]} follower{"" if s["followers"]==1 else "s"}</text>')
+    y = 84
+    for line in textwrap.wrap(cfg["about"], 84):
+        o.append(f'<text x="40" y="{y}" style="font-size:15px">{escape(line)}</text>'); y += 22
+    ty = y + 18
     cur_sub = (f'{fd(st["cur_range"][0])} - {fd(st["cur_range"][1])}' if st["cur"] else (f'last: {fd(st["last_active"])}' if st["last_active"] else "no contributions yet"))
     lg = st["longest_range"]
     R, C = 40, 2 * 3.14159265 * 40
-    tiles = [(st["total"], "Contributions", f'since {s["created"]:%b %Y}', "#58a6ff", 1.0),
-             (st["cur"], "Current Streak", cur_sub, "#f78166", (st["cur"] / st["longest"]) if st["longest"] else 0),
-             (st["longest"], "Longest Streak", f"{fd(lg[0])} - {fd(lg[1])}" if lg[0] else "-", "#bc8cff", 1.0)]
+    tiles = [(st["total"], "Contributions", f'since {s["created"]:%b %Y}', INK, 1.0),
+             (st["cur"], "Current streak", cur_sub, MARK, (st["cur"] / st["longest"]) if st["longest"] else 0),
+             (st["longest"], "Longest streak", f"{fd(lg[0])} - {fd(lg[1])}" if lg[0] else "-", BLUE, 1.0)]
     for i, (num, label, sub, col, frac) in enumerate(tiles):
-        cx, cy, d = [127, 380, 633][i], ty + 46, .7 + .2 * i
-        frac = max(0.0, min(1.0, frac))
-        o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#21262d" stroke-width="7"/>')
+        cx, cy, frac = [153, 380, 607][i], ty + 46, max(0.0, min(1.0, frac))
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{TRACK}" stroke-width="8"/>')
         if frac > 0:
-            o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="{C*frac:.1f} {C:.1f}" transform="rotate(-90 {cx} {cy})" class="ring" style="animation-delay:{d:.2f}s;--c:{C*frac:.1f}"/>')
-        o.append(T(cx, cy + 9, f"{num:,}", "bold", d, 'text-anchor="middle"', f"font-size:{25 if len(f'{num:,}') < 5 else 20}px"))
-        o.append(T(cx, ty + 118, label, "bold", d, 'text-anchor="middle"', f"fill:{col}"))
-        o.append(T(cx, ty + 136, sub, "dim", d, 'text-anchor="middle"', "font-size:12px"))
-    y = ty + 176
-    o.append(T(24, y, "TOP LANGUAGES", "dim", 1.3, "", "font-size:11px;letter-spacing:2px"))
-    o.append(T(410, y, "TOOLBOX", "dim", 1.3, "", "font-size:11px;letter-spacing:2px"))
-    langs, ly = s["langs"][:5], y + 26
+            o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{col}" stroke-width="8" stroke-dasharray="{C*frac:.1f} {C:.1f}" transform="rotate(-90 {cx} {cy})" class="ring" style="--c:{C*frac:.1f}"/>')
+        fs = 25 if len(f"{num:,}") < 5 else 20
+        o.append(f'<text x="{cx}" y="{cy+9}" text-anchor="middle" style="font-size:{fs}px;font-weight:700">{num:,}</text>')
+        o.append(f'<text x="{cx}" y="{ty+118}" text-anchor="middle" style="font-size:14px;font-weight:700">{label}</text>')
+        o.append(f'<text x="{cx}" y="{ty+136}" text-anchor="middle" style="font-size:12px;fill:{MUTED}">{sub}</text>')
+    y = ty + 178
+    o.append(f'<text x="40" y="{y}" style="font-size:14px;font-weight:700">Languages</text><text x="410" y="{y}" style="font-size:14px;font-weight:700">Topics</text>')
+    langs, ly = s["langs"][:5], y + 28
     top = langs[0][2] if langs else 1
-    for i, (name, color, pct) in enumerate(langs):
-        d = 1.4 + .12 * i
-        o.append(T(24, ly, escape(trunc(name, 12)), "bold", d))
-        o.append(f'<rect x="130" y="{ly-11}" width="180" height="12" rx="3" fill="#21262d"/><rect x="130" y="{ly-11}" width="{max(180*pct/top,3):.1f}" height="12" rx="3" fill="{escape(color)}" class="grow" style="animation-delay:{d:.2f}s"/>')
-        o.append(T(320, ly, f"{pct:4.1f}%", "dim", d, "", "font-size:12px")); ly += 26
-    cx, cy = 410, y + 12
-    for i, (name, _) in enumerate(s["topics"][:12]):
-        w = len(name) * 7.4 + 24
-        if cx + w > W - 24: cx, cy = 410, cy + 32
-        o.append(f'<g class="l" style="animation-delay:{1.6+.05*i:.2f}s"><rect x="{cx:.0f}" y="{cy}" width="{w:.0f}" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="{cx+12:.0f}" y="{cy+16}" style="font-size:12px">{escape(name)}</text></g>')
+    for name, color, pct in langs:
+        o.append(f'<text x="40" y="{ly}" style="font-size:13px">{escape(trunc(name, 12))}</text>'
+                 f'<rect x="140" y="{ly-11}" width="180" height="12" fill="{TRACK}"/><rect x="140" y="{ly-11}" width="{max(180*pct/top,3):.1f}" height="12" fill="{escape(color)}" class="bar"/>'
+                 f'<text x="330" y="{ly}" style="font-size:12px;fill:{MUTED}">{pct:4.1f}%</text>'); ly += 26
+    cx, cy = 410, y + 14
+    for name, _ in s["topics"][:12]:
+        w = len(name) * 7.4 + 22
+        if cx + w > W - 40: cx, cy = 410, cy + 32
+        o.append(f'<rect x="{cx:.0f}" y="{cy}" width="{w:.0f}" height="24" fill="#f5f8fa" stroke="#9fb0c0"/><text x="{cx+11:.0f}" y="{cy+16}" style="font-size:12px">{escape(name)}</text>')
         cx += w + 8
     if not s["topics"]:
-        o.append(T(410, y + 30, "add Topics to your repos", "dim", 1.6, "", "font-size:12px"))
-    y = max(ly, cy + 40) + 8
-    o.append(T(24, y, f"updated {updated:%Y-%m-%d} UTC · auto-generated by GitHub Actions", "dim", 2.2, "", "font-size:11px"))
-    return window(W, y + 22, f"{h}: ~ — about", "\n".join(o), f'About and GitHub stats for {cfg["login"]}')
+        o.append(f'<text x="410" y="{y+30}" style="font-size:12px;fill:{MUTED}">Add topics to your repos and they show up here.</text>')
+    H = max(ly, cy + 40) + 36
+    o.append(f'<text x="40" y="{H-16}" style="font-size:11px;fill:{MUTED}">Updated {updated:%Y-%m-%d} UTC by GitHub Actions</text>')
+    css = ('.about text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:' + INK + '}'
+           '.ring{animation:ring 1.2s ease-out backwards}@keyframes ring{from{stroke-dasharray:0 999}to{stroke-dasharray:var(--c) 999}}'
+           '.bar{transform-box:fill-box;transform-origin:left center;animation:bar 1s ease-out backwards}@keyframes bar{from{transform:scaleX(0)}}'
+           '@media (prefers-reduced-motion:reduce){.ring,.bar{animation:none}}')
+    defs = (f'<pattern id="mi" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="{MINOR}"/></pattern>'
+            f'<pattern id="ma" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="url(#mi)"/><path d="M80 0H0V80" fill="none" stroke="{MAJOR}" stroke-width="1.5"/></pattern>'
+            f'<clipPath id="c"><rect width="{W}" height="{H}" rx="6"/></clipPath>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="About and GitHub activity for {escape(cfg["login"])}" class="about">'
+            f'<style>{css}</style><defs>{defs}</defs><g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{PAPER}"/><rect width="{W}" height="{H}" fill="url(#ma)"/>{"".join(o)}</g></svg>\n')
 
 # ---- helpers
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")

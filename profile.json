@@ -5,7 +5,7 @@
   "tagline": "Portfolio",
   "headline": "applied AI/ML, imaging, audio and software tools.",
   "location": "India",
-  "about": "Student builder focused on applied AI/ML. Projects span healthcare imaging, audio, data analytics and software tools.",
+  "about": "Student builder. I learn by making things.",
   "linkedin": {
     "label": "Arnav Kedare",
     "url": "https://www.linkedin.com/in/arnav-kedare-a50393373/"
@@ -94,7 +94,7 @@
       "stack": "Jupyter Notebook, Python"
     }
   ],
-  "pitch": "Student building machine learning for medical signals, images and audio.",
+  "pitch": "Student who builds things with code and data.",
   "skills": [
     "Python",
     "TypeScript",
