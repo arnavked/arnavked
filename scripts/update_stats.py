@@ -146,63 +146,36 @@ def pix_text(text, x, y, sc, fill, extra=""):
         cx += 6 * sc
     return f'<g fill="{fill}" {extra}>{"".join(out)}</g>', cx
 
-def sprite(rows, pal, sc):
-    out = []
-    for r, row in enumerate(rows):
-        for c, k in enumerate(row):
-            if k in pal: out.append(f'<rect x="{c*sc}" y="{r*sc}" width="{sc}" height="{sc}" fill="{pal[k]}"/>')
-    return "".join(out)
-
-
-def hero_svg(cfg, W, H, css, defs, body):
-    name = escape(cfg["name"])
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{name}" class="hero"><style>{CSS}{BASE_CSS}{css}</style>'
-            f'<defs>{defs}<clipPath id="c"><rect width="{W}" height="{H}" rx="12"/></clipPath></defs><g clip-path="url(#c)">{body}</g>'
-            f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="none" stroke="#30363d"/></svg>\n')
-
-BASE_CSS = ('.hero text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}'
-    '.tw{animation:tw 2.4s steps(1) infinite}@keyframes tw{50%{opacity:.15}}'
-    '.cl{animation:cl 48s linear infinite}@keyframes cl{from{transform:translateX(0)}to{transform:translateX(-900px)}}'
-    '.gr{animation:gr .8s linear infinite}@keyframes gr{to{transform:translateX(-40px)}}'
-    '.coin{animation:coin 5s linear infinite}@keyframes coin{0%{transform:translateX(0);opacity:1}88%{transform:translateX(-600px);opacity:1}100%{transform:translateX(-640px);opacity:0}}'
-    '.fa{animation:fa .4s steps(1) infinite}.fb{animation:fb .4s steps(1) infinite}'
-    '@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}'
-    '.bob{animation:bob .4s steps(1) infinite}@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-4px)}}'
-    '.cur{animation:blink 1s steps(1) infinite}.pop{animation:show .01s backwards}')
-
-def name_block(cfg, W, y, sc, fill, shadow=None, off=0, outline=None, cursor=None):
-    text = cfg["name"]; width = len(text) * 6 * sc - sc; x0 = (W - width) // 2
-    parts = []
-    if outline:
-        for dx, dy in [(-sc//2,0),(sc//2,0),(0,-sc//2),(0,sc//2),(-sc//2,-sc//2),(sc//2,sc//2),(-sc//2,sc//2),(sc//2,-sc//2)]:
-            parts.append(pix_text(text, x0+dx, y+dy, sc, outline)[0])
-    if shadow: parts.append(pix_text(text, x0+off, y+off, sc, shadow)[0])
-    parts.append(pix_text(text, x0, y, sc, fill, 'class="pop" style="animation-delay:.2s"')[0])
-    cur = f'<rect class="cur" x="{x0+width+sc}" y="{y}" width="{sc*3}" height="{sc*7}" fill="{cursor}"/>' if cursor else ""
-    return f'<g shape-rendering="crispEdges">{"".join(parts)}{cur}</g>', x0, width
-
 def hero(cfg):
-    W, H, G = 760, 240, 178
-    nb, x0, nw = name_block(cfg, W, 52, 8, "url(#pg)", "#3b2a8a", 5, cursor="#3fb950")
-    o = [f'<rect width="{W}" height="{H}" fill="#0b1020"/>', f'<rect y="110" width="{W}" height="{G-110}" fill="#0f1730"/>', f'<rect y="148" width="{W}" height="{G-148}" fill="#131d3a"/>']
-    for i, (x, y) in enumerate([(30,20),(120,40),(250,16),(330,30),(470,18),(560,40),(640,14),(720,50),(690,100),(60,110),(180,96),(420,128)]):
-        o.append(f'<rect class="tw" x="{x}" y="{y}" width="3" height="3" fill="#cdd9ff" style="animation-delay:{(i*0.37)%2.4:.2f}s"/>')
-    cloud = '<rect x="0" y="8" width="64" height="12"/><rect x="8" y="0" width="32" height="8"/><rect x="40" y="4" width="16" height="4"/>'
-    for i, (x, y) in enumerate([(100, 120), (520, 100), (860, 126), (1200, 110)]):
-        o.append(f'<g class="cl" style="animation-delay:{-12*i}s" fill="#18234a"><g transform="translate({x},{y})">{cloud}</g></g>')
-    o.append(nb)
-    o.append(f'<g shape-rendering="crispEdges"><rect y="{G}" width="{W}" height="{H-G}" fill="#1a1426"/><rect y="{G}" width="{W}" height="8" fill="#3fb950"/><rect y="{G+8}" width="{W}" height="4" fill="#2a7a3a"/>')
-    o.append('<g fill="#231a33">' + "".join(f'<rect x="{x}" y="{y}" width="8" height="8"/>' for x, y in [(30,208),(150,222),(260,200),(400,216),(520,204),(640,224),(710,210)]) + '</g>')
-    o.append('<g class="gr" fill="#56d364">' + "".join(f'<rect x="{x}" y="{G-4}" width="4" height="4"/><rect x="{x+4}" y="{G-8}" width="4" height="8"/>' for x in range(0, W + 80, 40)) + '</g>')
-    coin = sprite([".yyy.","yyyyy","yyYyy","yyyyy",".yyy."], {"y": "#ffd23f", "Y": "#c99a00"}, 4)
-    for i in range(4):
-        o.append(f'<g class="coin" style="animation-delay:{-1.25*i:.2f}s"><g transform="translate(800,{G-34})">{coin}</g></g>')
-    pal = {"h": "#bc8cff", "s": "#ffd2a6", "e": "#1b1f2a", "b": "#58a6ff", "l": "#e6edf3", "k": "#7d8590"}
-    top = ["..hhhh..", ".hhhhhh.", ".hssssh.", ".sesses.", "..ssss..", ".bbbbbb.", "sbbbbbbs", ".bbbbbb."]
-    fa = sprite(top + ["..l..l..", ".kk..kk."], pal, 5); fb = sprite(top + ["...ll...", "...kk..."], pal, 5)
-    o.append(f'<g class="bob"><g transform="translate(70,{G-50})"><g class="fa">{fa}</g><g class="fb">{fb}</g></g></g></g>')
-    defs = f'<linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="{x0}" x2="{x0+nw}"><stop offset="0" stop-color="#58a6ff"/><stop offset=".55" stop-color="#bc8cff"/><stop offset="1" stop-color="#f78166"/></linearGradient>'
-    return hero_svg(cfg, W, H, "", defs, "".join(o))
+    """Graph-paper banner: the name in plotter-style pixels over a scrolling EEG trace with one event."""
+    import math, random
+    W, H, N, CW = 760, 300, 190, 4            # N columns of CW px = one 760px tile
+    PAPER, MINOR, MAJOR, INK, MARK = "#e9eef2", "#d5dde5", "#b7c4d1", "#16202e", "#c8372d"
+    rnd = random.Random(11)
+    ys, prev, ink, mark = [], None, [], []
+    for i in range(N):
+        v = 14 * math.sin(2 * math.pi * 3 * i / N) + 9 * math.sin(2 * math.pi * 11 * i / N + 1) + 4 * math.sin(2 * math.pi * 29 * i / N) + rnd.uniform(-3, 3)
+        if 118 <= i <= 146:                    # the event: fast, growing oscillation
+            v += 34 * (1 - abs(i - 132) / 15) * math.sin(i * 1.9)
+        y = round(v / CW) * CW
+        ys.append(y)
+    for i, y in enumerate(ys):
+        p = ys[i - 1]                          # i-1 wraps to the last column, so the tile joins seamlessly
+        top, h = min(p, y), abs(p - y) + CW
+        (mark if 118 <= i <= 146 else ink).append(f'<rect x="{i*CW}" y="{top}" width="{CW}" height="{h}"/>')
+    tile = f'<g fill="{INK}">{"".join(ink)}</g><g fill="{MARK}">{"".join(mark)}</g>'
+    name, _ = pix_text(cfg["name"], 40, 40, 7, INK)
+    css = ('.hero text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}'
+           '.trace{animation:scroll 28s linear infinite}@keyframes scroll{to{transform:translateX(-760px)}}'
+           '@media (prefers-reduced-motion:reduce){.trace{animation:none}}')
+    defs = (f'<pattern id="mi" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="{MINOR}" stroke-width="1"/></pattern>'
+            f'<pattern id="ma" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="url(#mi)"/><path d="M80 0H0V80" fill="none" stroke="{MAJOR}" stroke-width="1.5"/></pattern>')
+    body = (f'<rect width="{W}" height="{H}" fill="{PAPER}"/><rect width="{W}" height="{H}" fill="url(#ma)"/>'
+            f'<g shape-rendering="crispEdges">{name}</g>'
+            f'<text x="40" y="122" style="font-size:18px;fill:{INK}">{escape(cfg["pitch"])}</text>'
+            f'<g shape-rendering="crispEdges" transform="translate(0,216)"><g class="trace">{tile}<g transform="translate(760,0)">{tile}</g></g></g>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(cfg["name"])}. {escape(cfg["pitch"])}" class="hero">'
+            f'<style>{css}</style><defs>{defs}<clipPath id="c"><rect width="{W}" height="{H}" rx="6"/></clipPath></defs><g clip-path="url(#c)">{body}</g></svg>\n')
 
 # ---- merged about + stats card
 def about(cfg, s, updated):
@@ -255,39 +228,29 @@ def about(cfg, s, updated):
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def trunc(s, n): return s if len(s) <= n else s[:n-1] + "…"
 
-# ---- buttons
-def button(label, primary=False):
-    w = int(len(label) * 8.6 + 40)
-    stroke = "#3fb950" if primary else "#30363d"; fill = "#3fb950" if primary else "#c9d1d9"
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40" role="img" aria-label="{escape(label)}"><style>{CSS}</style>'
-            f'<rect x="1" y="1" width="{w-2}" height="38" rx="8" fill="#0d1117" stroke="{stroke}" stroke-width="1.5"/>'
-            f'<text x="{w//2}" y="25" text-anchor="middle" class="bold" style="fill:{fill}">{escape(label)}</text></svg>\n')
-
-# ---- contact
-def contact(cfg):
-    h = cfg["login"] + "@github"
-    rows = [("linkedin", cfg["linkedin"]["url"].replace("https://www.", "").replace("https://", "")), ("github", f'github.com/{cfg["login"]}'), ("email", cfg["email"])]
-    o = [T(24, 70, P(h, "./contact --list"), "", .1)]
-    for i, (k, v) in enumerate(rows): o.append(T(24, 98 + i * 24, f'<tspan class="dim">{k:<10}</tspan>{escape(v)}', "", .3 + .2 * i))
-    return window(760, 98 + 3 * 24 + 18, f"{h}: ~ — contact.sh", "\n".join(o), "Contact")
-
 # ================================================================ README
 def readme(cfg):
-    a = lambda href, img, alt, w="": f'<a href="{escape(href, quote=True)}"><img src="{img}" alt="{escape(alt, quote=True)}"{w}></a>'
-    nav = " ".join([a("#about", "assets/nav_about.svg", "About"), a("#contact", "assets/nav_contact.svg", "Contact")])
-    cbtn = " ".join([a(cfg["linkedin"]["url"], "assets/btn_linkedin.svg", "LinkedIn"), a(f'https://github.com/{cfg["login"]}', "assets/btn_github.svg", "GitHub"),
-                     a(f'mailto:{cfg["email"]}', "assets/btn_email.svg", "Email")])
-    return f'''<!-- Generated by scripts/update_stats.py from profile.json. Edit profile.json, not this file. -->
-<p align="center"><img src="assets/hero.svg" alt="{escape(cfg["name"])} — {escape(cfg["role"])}" width="100%"></p>
-<p align="center">{nav}</p>
+    login = cfg["login"]; by = {p["repo"]: p for p in cfg["projects"]}
+    work = "\n".join(f'- **[{p.get("title", p["repo"]).replace("-", " ")}](https://github.com/{login}/{p["repo"]})**: {p["desc"]} <sub>{p["stack"]}</sub>'
+                     for p in (by[r] for r in cfg["selected"]))
+    li = cfg["linkedin"]["url"]
+    return f"""<!-- Generated by scripts/update_stats.py from profile.json. Edit profile.json, not this file. -->
+<img src="assets/hero.svg" alt="{escape(cfg["name"])}. {escape(cfg["pitch"])}" width="100%">
 
-<a name="about"></a>
-<p align="center"><img src="assets/about.svg" alt="About and GitHub stats" width="100%"></p>
+[LinkedIn]({li}) · [Email](mailto:{cfg["email"]}) · {escape(cfg["location"])}
 
-<a name="contact"></a>
-<p align="center"><img src="assets/contact.svg" alt="Contact" width="100%"></p>
-<p align="center">{cbtn}</p>
-'''
+### Selected work
+
+{work}
+
+More in the pinned repositories below.
+
+### Tools
+
+{escape(", ".join(cfg["skills"]))}
+
+<img src="assets/about.svg" alt="GitHub activity" width="100%">
+"""
 
 # ================================================================ main
 def main():
@@ -310,10 +273,6 @@ def main():
         full = os.path.join(a.root, path); os.makedirs(os.path.dirname(full), exist_ok=True)
         open(full, "w", encoding="utf-8").write(text)
     w("assets/hero.svg", hero(cfg)); w("assets/about.svg", about(cfg, s, now))
-    w("assets/contact.svg", contact(cfg))
-    for f, label, prim in [("nav_about", "About", False), ("nav_contact", "Contact", False),
-                           ("btn_linkedin", "LinkedIn", False), ("btn_github", "GitHub", False), ("btn_email", "Email", False)]:
-        w(f"assets/{f}.svg", button(label, prim))
     w("README.md", readme(cfg))
     print("built profile")
 

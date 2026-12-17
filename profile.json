@@ -94,25 +94,7 @@
       "stack": "Jupyter Notebook, Python"
     }
   ],
-  "role": "Applied AI/ML · Medical Imaging · Audio & Signals",
-  "pitch": "I build models and tools that turn raw data into things people can use.",
-  "highlights": [
-    {
-      "title": "AI & LLMs",
-      "text": "LoRA persona switching, AI interview coach, meeting-notes workspace",
-      "color": "#bc8cff"
-    },
-    {
-      "title": "Imaging & Health",
-      "text": "Cardiac MRI segmentation, EEG seizure detection (CNN-LSTM)",
-      "color": "#f78166"
-    },
-    {
-      "title": "Audio & Signals",
-      "text": "Headphone EQ in the browser, convolution benchmarks, hardware acquisition",
-      "color": "#58a6ff"
-    }
-  ],
+  "pitch": "Student building machine learning for medical signals, images and audio.",
   "skills": [
     "Python",
     "TypeScript",
@@ -121,9 +103,11 @@
     "SQL",
     "Power BI"
   ],
-  "featured": [
+  "selected": [
+    "Epileptic-Seizure-Detection-Project-",
+    "VRP-ScribFormer-Research",
     "Rehearsal",
     "Timbre",
-    "VRP-ScribFormer-Research"
+    "customer_churn_analysis"
   ]
 }
