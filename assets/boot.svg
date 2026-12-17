@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="406" viewBox="0 0 760 406" role="img" aria-label="Terminal boot sequence">
+<style>
+ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:14px;fill:#c9d1d9}
+ .dim{fill:#6e7681}.bold{font-weight:700;fill:#f0f6fc}.ok{fill:#3fb950}.warn{fill:#d29922}.fail{fill:#f85149}
+ .blue{fill:#58a6ff}.purple{fill:#bc8cff}.orange{fill:#f78166}.prompt{fill:#3fb950;font-weight:700}
+ .big{font-size:32px;font-weight:700;fill:#f0f6fc}
+ .cursor{fill:#3fb950;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+ .l{animation:show .01s backwards}@keyframes show{from{opacity:0}to{opacity:1}}
+ .grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s ease-out backwards}
+ @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<rect width="760" height="406" rx="12" fill="#0d1117"/>
+<rect width="760" height="38" rx="12" fill="#161b22"/><rect y="26" width="760" height="12" fill="#161b22"/>
+<circle cx="22" cy="19" r="6" fill="#ff5f56"/><circle cx="42" cy="19" r="6" fill="#ffbd2e"/><circle cx="62" cy="19" r="6" fill="#27c93f"/>
+<text x="380" y="24" text-anchor="middle" class="dim" style="font-size:12px">arnavked@host: ~ — tty1</text>
+<text x="24" y="70" class="l bold" style="animation-delay:0.20s;" xml:space="preserve" >Arnav Kedare OS v1.0 (codename: builder) — x86_64 human</text>
+<text x="24" y="104" class="l " style="animation-delay:0.60s;" xml:space="preserve" ><tspan class="dim">[    0.000]</tspan> Booting from <tspan class="blue">/dev/chai</tspan> ...</text>
+<text x="24" y="130" class="l " style="animation-delay:1.00s;" xml:space="preserve" ><tspan class="dim">[    0.042]</tspan> Detected 1x human  ·  class: student  ·  hair: <tspan class="purple">yes</tspan></text>
+<text x="24" y="156" class="l " style="animation-delay:1.40s;" xml:space="preserve" ><tspan class="dim">[    0.137]</tspan> Loading module python.ko</text>
+<text x="560" y="156" class="l ok" style="animation-delay:1.40s;" xml:space="preserve" >[ OK ]</text>
+<text x="24" y="182" class="l " style="animation-delay:1.80s;" xml:space="preserve" ><tspan class="dim">[    0.347]</tspan> Loading module computer_vision.ko</text>
+<text x="560" y="182" class="l ok" style="animation-delay:1.80s;" xml:space="preserve" >[ OK ]</text>
+<text x="24" y="208" class="l " style="animation-delay:2.20s;" xml:space="preserve" ><tspan class="dim">[    0.557]</tspan> Loading module signal_processing.ko</text>
+<text x="560" y="208" class="l ok" style="animation-delay:2.20s;" xml:space="preserve" >[ OK ]</text>
+<text x="24" y="234" class="l " style="animation-delay:2.60s;" xml:space="preserve" ><tspan class="dim">[    0.767]</tspan> Loading module embedded_systems.ko</text>
+<text x="560" y="234" class="l warn" style="animation-delay:2.60s;" xml:space="preserve" >[ LEARNING ]</text>
+<text x="24" y="260" class="l " style="animation-delay:3.00s;" xml:space="preserve" ><tspan class="dim">[    0.977]</tspan> Sleeping 8 hours per night</text>
+<text x="560" y="260" class="l fail" style="animation-delay:3.00s;" xml:space="preserve" >[FAILED]</text>
+<text x="24" y="286" class="l " style="animation-delay:3.40s;" xml:space="preserve" ><tspan class="dim">[    1.187]</tspan> <tspan class="dim">non-fatal. refilling mug and continuing anyway.</tspan></text>
+<text x="24" y="328" class="l " style="animation-delay:3.80s;" xml:space="preserve" ><tspan class="prompt">arnavked@host</tspan><tspan class="dim">:</tspan><tspan class="blue">~</tspan><tspan class="dim">$</tspan> whoami</text>
+<text x="24" y="352" class="l bold" style="animation-delay:4.20s;" xml:space="preserve" >Arnav Kedare — applied AI/ML, imaging, audio and software tools.</text>
+<text x="24" y="376" class="l " style="animation-delay:4.60s;" xml:space="preserve" ><tspan class="prompt">arnavked@host</tspan><tspan class="dim">:</tspan><tspan class="blue">~</tspan><tspan class="dim">$</tspan> scroll ↓ <tspan class="cursor">█</tspan></text>
+</svg>

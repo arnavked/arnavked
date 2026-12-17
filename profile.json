@@ -2,10 +2,28 @@
   "name": "Arnav Kedare",
   "login": "arnavked",
   "codename": "builder",
-  "tagline": "Portfolio",
+  "tagline": "portfolio edition",
   "headline": "applied AI/ML, imaging, audio and software tools.",
   "location": "India",
-  "about": "Student builder. I learn by making things.",
+  "about": "My projects span applied AI/ML, healthcare imaging, audio, data analytics, and software tools.",
+  "boot_modules": [
+    [
+      "python",
+      "OK"
+    ],
+    [
+      "computer_vision",
+      "OK"
+    ],
+    [
+      "signal_processing",
+      "OK"
+    ],
+    [
+      "embedded_systems",
+      "LEARNING"
+    ]
+  ],
   "linkedin": {
     "label": "Arnav Kedare",
     "url": "https://www.linkedin.com/in/arnav-kedare-a50393373/"
@@ -60,12 +78,6 @@
       "stack": "Python, SQL, Power BI"
     },
     {
-      "repo": "customer_churn_analysis",
-      "title": "Churn-Analysis",
-      "desc": "Customer churn prediction and retention analytics with Logistic Regression, SHAP and a Plotly Dash dashboard.",
-      "stack": "Python, SQL, SHAP, Plotly Dash"
-    },
-    {
       "repo": "SpectraCore",
       "desc": "Hardware control, signal acquisition, and monitoring tools.",
       "stack": "Python"
@@ -93,21 +105,5 @@
       "desc": "Benchmark comparing direct convolution and overlap-add for speed and scalability.",
       "stack": "Jupyter Notebook, Python"
     }
-  ],
-  "pitch": "Student who builds things with code and data.",
-  "skills": [
-    "Python",
-    "TypeScript",
-    "TensorFlow",
-    "Flask",
-    "SQL",
-    "Power BI"
-  ],
-  "selected": [
-    "Epileptic-Seizure-Detection-Project-",
-    "VRP-ScribFormer-Research",
-    "Rehearsal",
-    "Timbre",
-    "customer_churn_analysis"
   ]
 }
