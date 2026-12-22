@@ -21,13 +21,14 @@
 <text x="24" y="144" class="l " style="animation-delay:0.50s;" xml:space="preserve" >analytics and software tools.</text>
 <circle cx="127" cy="230" r="40" fill="none" stroke="#21262d" stroke-width="7"/>
 <circle cx="127" cy="230" r="40" fill="none" stroke="#58a6ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="251.3 251.3" transform="rotate(-90 127 230)" class="ring" style="animation-delay:0.70s;--c:251.3"/>
-<text x="127" y="239" class="l bold" style="animation-delay:0.70s;font-size:25px" xml:space="preserve" text-anchor="middle">273</text>
+<text x="127" y="239" class="l bold" style="animation-delay:0.70s;font-size:25px" xml:space="preserve" text-anchor="middle">276</text>
 <text x="127" y="302" class="l bold" style="animation-delay:0.70s;fill:#58a6ff" xml:space="preserve" text-anchor="middle">Contributions</text>
 <text x="127" y="320" class="l dim" style="animation-delay:0.70s;font-size:12px" xml:space="preserve" text-anchor="middle">since Jul 2025</text>
 <circle cx="380" cy="230" r="40" fill="none" stroke="#21262d" stroke-width="7"/>
-<text x="380" y="239" class="l bold" style="animation-delay:0.90s;font-size:25px" xml:space="preserve" text-anchor="middle">0</text>
+<circle cx="380" cy="230" r="40" fill="none" stroke="#f78166" stroke-width="7" stroke-linecap="round" stroke-dasharray="35.9 251.3" transform="rotate(-90 380 230)" class="ring" style="animation-delay:0.90s;--c:35.9"/>
+<text x="380" y="239" class="l bold" style="animation-delay:0.90s;font-size:25px" xml:space="preserve" text-anchor="middle">1</text>
 <text x="380" y="302" class="l bold" style="animation-delay:0.90s;fill:#f78166" xml:space="preserve" text-anchor="middle">Current Streak</text>
-<text x="380" y="320" class="l dim" style="animation-delay:0.90s;font-size:12px" xml:space="preserve" text-anchor="middle">last: Dec 18</text>
+<text x="380" y="320" class="l dim" style="animation-delay:0.90s;font-size:12px" xml:space="preserve" text-anchor="middle">Dec 22 - Dec 22</text>
 <circle cx="633" cy="230" r="40" fill="none" stroke="#21262d" stroke-width="7"/>
 <circle cx="633" cy="230" r="40" fill="none" stroke="#bc8cff" stroke-width="7" stroke-linecap="round" stroke-dasharray="251.3 251.3" transform="rotate(-90 633 230)" class="ring" style="animation-delay:1.10s;--c:251.3"/>
 <text x="633" y="239" class="l bold" style="animation-delay:1.10s;font-size:25px" xml:space="preserve" text-anchor="middle">7</text>
