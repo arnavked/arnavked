@@ -52,16 +52,16 @@
 <rect x="130" y="479" width="180" height="12" rx="3" fill="#21262d"/><rect x="130" y="479" width="8.7" height="12" rx="3" fill="#e34c26" class="grow" style="animation-delay:1.88s"/>
 <text x="320" y="490" class="l dim" style="animation-delay:1.88s;font-size:12px" xml:space="preserve" > 1.6%</text>
 <g class="l" style="animation-delay:1.60s"><rect x="410" y="372" width="83" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="388" style="font-size:12px">personas</text></g>
-<g class="l" style="animation-delay:1.65s"><rect x="501" y="372" width="39" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="513" y="388" style="font-size:12px">ai</text></g>
-<g class="l" style="animation-delay:1.70s"><rect x="548" y="372" width="68" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="560" y="388" style="font-size:12px">gemini</text></g>
-<g class="l" style="animation-delay:1.75s"><rect x="410" y="404" width="172" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="420" style="font-size:12px">knowledge-management</text></g>
-<g class="l" style="animation-delay:1.80s"><rect x="410" y="436" width="157" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="452" style="font-size:12px">meeting-management</text></g>
-<g class="l" style="animation-delay:1.85s"><rect x="575" y="436" width="135" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="587" y="452" style="font-size:12px">task-management</text></g>
-<g class="l" style="animation-delay:1.90s"><rect x="410" y="468" width="157" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="484" style="font-size:12px">team-collaboration</text></g>
-<g class="l" style="animation-delay:1.95s"><rect x="575" y="468" width="135" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="587" y="484" style="font-size:12px">work-continuity</text></g>
-<g class="l" style="animation-delay:2.00s"><rect x="410" y="500" width="91" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="516" style="font-size:12px">ai-agents</text></g>
-<g class="l" style="animation-delay:2.05s"><rect x="509" y="500" width="179" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="521" y="516" style="font-size:12px">interview-preparation</text></g>
-<g class="l" style="animation-delay:2.10s"><rect x="410" y="532" width="135" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="548" style="font-size:12px">computer-vision</text></g>
-<g class="l" style="animation-delay:2.15s"><rect x="553" y="532" width="172" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="565" y="548" style="font-size:12px">face-shape-detection</text></g>
+<g class="l" style="animation-delay:1.65s"><rect x="501" y="372" width="135" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="513" y="388" style="font-size:12px">computer-vision</text></g>
+<g class="l" style="animation-delay:1.70s"><rect x="410" y="404" width="172" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="420" style="font-size:12px">face-shape-detection</text></g>
+<g class="l" style="animation-delay:1.75s"><rect x="410" y="436" width="202" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="452" style="font-size:12px">hairstyle-recommendation</text></g>
+<g class="l" style="animation-delay:1.80s"><rect x="620" y="436" width="91" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="632" y="452" style="font-size:12px">mediapipe</text></g>
+<g class="l" style="animation-delay:1.85s"><rect x="410" y="468" width="39" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="484" style="font-size:12px">ai</text></g>
+<g class="l" style="animation-delay:1.90s"><rect x="457" y="468" width="68" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="469" y="484" style="font-size:12px">gemini</text></g>
+<g class="l" style="animation-delay:1.95s"><rect x="533" y="468" width="172" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="545" y="484" style="font-size:12px">knowledge-management</text></g>
+<g class="l" style="animation-delay:2.00s"><rect x="410" y="500" width="157" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="516" style="font-size:12px">meeting-management</text></g>
+<g class="l" style="animation-delay:2.05s"><rect x="575" y="500" width="135" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="587" y="516" style="font-size:12px">task-management</text></g>
+<g class="l" style="animation-delay:2.10s"><rect x="410" y="532" width="157" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="422" y="548" style="font-size:12px">team-collaboration</text></g>
+<g class="l" style="animation-delay:2.15s"><rect x="575" y="532" width="135" height="24" rx="12" fill="#161b22" stroke="#30363d"/><text x="587" y="548" style="font-size:12px">work-continuity</text></g>
 <text x="24" y="580" class="l dim" style="animation-delay:2.20s;font-size:11px" xml:space="preserve" >updated 2026-12-27 UTC · auto-generated by GitHub Actions</text>
 </svg>
